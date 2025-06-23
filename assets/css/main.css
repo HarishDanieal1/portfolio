@@ -760,57 +760,58 @@ section,
   margin-bottom: 20px;
 }
 
+/* Resume Section Improvements for Dark/Light Theme and Hover Effects */
 .resume .resume-item {
-  padding: 0 0 20px 20px;
-  margin-top: -2px;
+  background: var(--surface-color);
+  color: var(--default-color);
+  box-shadow: var(--card-shadow);
   border-left: 2px solid var(--accent-color);
-  position: relative;
-  background: #fff;
   border-radius: 12px;
-  box-shadow: 0 2px 12px 0 rgba(60,60,60,0.06);
   margin-bottom: 18px;
   padding: 18px 16px;
+  position: relative;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s, border-color 0.18s, transform 0.18s;
 }
-
+.resume .resume-item:hover, .resume .resume-item:focus-within {
+  box-shadow: var(--card-shadow-hover);
+  border-left: 2px solid var(--accent-color-2);
+  transform: translateY(-2px) scale(1.015);
+  background: color-mix(in srgb, var(--surface-color), var(--accent-color) 3%);
+}
+body.dark-theme .resume .resume-item {
+  background: var(--surface-color);
+  color: var(--default-color);
+  box-shadow: var(--card-shadow);
+  border-left: 2px solid var(--accent-color);
+}
+body.dark-theme .resume .resume-item:hover, body.dark-theme .resume .resume-item:focus-within {
+  box-shadow: var(--card-shadow-hover);
+  border-left: 2px solid var(--accent-color-2);
+  background: color-mix(in srgb, var(--surface-color), var(--accent-color) 6%);
+}
+.resume .resume-item h4, .resume .resume-item h5, .resume .resume-item ul, .resume .resume-item ul li {
+  color: inherit;
+}
 .resume .resume-item h4 {
-  line-height: 18px;
-  font-size: 18px;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  margin-bottom: 10px;
+  color: color-mix(in srgb, var(--heading-color), transparent 20%);
 }
-
 .resume .resume-item h5 {
-  font-size: 16px;
-  padding: 5px 15px;
-  display: inline-block;
-  font-weight: 600;
-  margin-bottom: 10px;
+  background: color-mix(in srgb, var(--accent-color), var(--surface-color) 80%);
+  color: var(--accent-color);
+  border-radius: 6px;
+  transition: background 0.18s, color 0.18s;
 }
-
-.resume .resume-item ul {
-  padding-left: 20px;
+body.dark-theme .resume .resume-item h5 {
+  background: color-mix(in srgb, var(--accent-color), var(--surface-color) 60%);
+  color: var(--accent-color);
 }
-
 .resume .resume-item ul li {
-  padding-bottom: 10px;
+  border-left: 2px solid transparent;
+  padding-left: 8px;
+  transition: border-color 0.18s;
 }
-
-.resume .resume-item:last-child {
-  padding-bottom: 0;
-}
-
-.resume .resume-item::before {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50px;
-  left: -9px;
-  top: 0;
-  background: var(--background-color);
-  border: 2px solid var(--accent-color);
+.resume .resume-item ul li:hover, .resume .resume-item ul li:focus {
+  border-left: 2px solid var(--accent-color-2);
 }
 
 /*--------------------------------------------------------------
