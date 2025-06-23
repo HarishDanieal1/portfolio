@@ -19,40 +19,77 @@
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #272829; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #45505b; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #0563bb; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --background-color: #f7f9fb; /* Background color for the entire website, including individual sections */
+  --default-color: #23262f; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #1a1d23; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #4f8cff; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --accent-color-2: #ffb347;
   --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --card-shadow: 0 4px 24px 0 rgba(60,60,60,0.10);
+  --card-shadow-hover: 0 8px 32px 0 rgba(60,60,60,0.18);
+  --section-bg: #f7f9fb;
+  --section-text: #23262f;
+}
+body.dark-theme {
+  --background-color: #181c22;
+  --surface-color: #23272f;
+  --default-color: #e0e0e0;
+  --heading-color: #ffd700;
+  --accent-color: #4f8cff;
+  --accent-color-2: #ffb347;
+  --contrast-color: #23272f;
+  --card-shadow: 0 4px 24px 0 rgba(0,0,0,0.18);
+  --card-shadow-hover: 0 8px 32px 0 rgba(0,0,0,0.28);
+  --section-bg: #181c22;
+  --section-text: #e0e0e0;
 }
 
-/* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
-:root {
-  --nav-color: #45505b;  /* The default color of the main navmenu links */
-  --nav-hover-color: #0563bb; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #212529; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #0563bb; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+/* Section backgrounds and text for both themes */
+.section, .container, .card {
+  background: var(--section-bg);
+  color: var(--section-text);
+  transition: background 0.18s, color 0.18s;
+}
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  transition: color 0.18s;
+}
+.section-title p, p, li, span, .lead {
+  color: var(--default-color);
+  transition: color 0.18s;
+}
+body.dark-theme .section-title p, body.dark-theme p, body.dark-theme li, body.dark-theme span, body.dark-theme .lead {
+  color: var(--default-color);
 }
 
-/* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
-
-.light-background {
-  --background-color: #f9f9f9;
-  --surface-color: #ffffff;
+/* Buttons and links for both themes */
+.btn, .btn-outline-primary, .btn-primary {
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  border-color: var(--accent-color);
+  transition: background 0.18s, color 0.18s, border 0.18s, box-shadow 0.18s;
+}
+.btn:hover, .btn:focus, .btn-outline-primary:hover, .btn-outline-primary:focus {
+  background: var(--accent-color-2);
+  color: var(--contrast-color);
+  border-color: var(--accent-color-2);
+  box-shadow: 0 2px 8px rgba(79,140,255,0.18);
+}
+body.dark-theme .btn, body.dark-theme .btn-outline-primary, body.dark-theme .btn-primary {
+  background: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+body.dark-theme .btn:hover, body.dark-theme .btn:focus, body.dark-theme .btn-outline-primary:hover, body.dark-theme .btn-outline-primary:focus {
+  background: var(--accent-color-2);
+  color: #23272f;
+  border-color: var(--accent-color-2);
 }
 
-.dark-background {
-  --background-color: #060606;
-  --default-color: #ffffff;
-  --heading-color: #ffffff;
-  --surface-color: #252525;
-  --contrast-color: #ffffff;
-}
-
-/* Smooth scroll */
+/*--------------------------------------------------------------
+# Smooth scroll
+--------------------------------------------------------------*/
 :root {
   scroll-behavior: smooth;
 }
@@ -713,6 +750,11 @@ section,
   margin-top: -2px;
   border-left: 2px solid var(--accent-color);
   position: relative;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px 0 rgba(60,60,60,0.06);
+  margin-bottom: 18px;
+  padding: 18px 16px;
 }
 
 .resume .resume-item h4 {
@@ -804,6 +846,17 @@ section,
 .portfolio .portfolio-item {
   position: relative;
   overflow: hidden;
+  background: var(--surface-color);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(60,60,60,0.08);
+  transition: box-shadow 0.3s, transform 0.3s;
+  padding: 24px 18px;
+  margin-bottom: 24px;
+}
+
+.portfolio .portfolio-item:hover {
+  box-shadow: 0 8px 32px 0 rgba(60,60,60,0.16);
+  transform: translateY(-4px) scale(1.03);
 }
 
 .portfolio .portfolio-item .portfolio-info {
@@ -840,11 +893,22 @@ section,
   color: color-mix(in srgb, var(--default-color), transparent 30%);
   transition: 0.3s;
   line-height: 0;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  font-size: 1.1rem;
 }
 
 .portfolio .portfolio-item .portfolio-info .preview-link:hover,
 .portfolio .portfolio-item .portfolio-info .details-link:hover {
-  color: var(--accent-color);
+  background: #333;
+  color: #fff;
 }
 
 .portfolio .portfolio-item .portfolio-info .details-link {
@@ -1456,4 +1520,249 @@ section,
 --------------------------------------------------------------*/
 .starter-section {
   /* Add your styles here */
+}
+
+/*--------------------------------------------------------------
+# Dark Theme
+--------------------------------------------------------------*/
+.theme-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  background: var(--toggle-bg, #fff);
+  color: var(--toggle-icon, #222);
+  border: 2px solid var(--toggle-border, #bbb);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.theme-toggle:focus, .theme-toggle:hover {
+  background: var(--toggle-hover-bg, #222);
+  color: var(--toggle-hover-icon, #fff);
+  border-color: var(--toggle-hover-border, #222);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+body.dark-theme .theme-toggle {
+  --toggle-bg: #222;
+  --toggle-icon: #fff;
+  --toggle-border: #444;
+  --toggle-hover-bg: #fff;
+  --toggle-hover-icon: #222;
+  --toggle-hover-border: #fff;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0.3rem;
+  font-size: 1.5rem;
+  color: var(--social-icon, #222);
+  background: transparent;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  outline: none;
+  border: none;
+}
+
+.social-links a:focus, .social-links a:hover {
+  color: #fff;
+  background: #4f8cff;
+  box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+body.dark-theme .social-links a:focus, body.dark-theme .social-links a:hover {
+  color: #23272f;
+  background: #ffd700;
+}
+
+/* Responsive Tech Stack Grid */
+.tech-stack-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 2rem;
+}
+@media (max-width: 900px) {
+  .tech-stack-grid {
+    gap: 1rem;
+  }
+  .tech-card {
+    min-width: 90px;
+    max-width: 100px;
+    min-height: 100px;
+    padding: 1rem 0.5rem 0.5rem 0.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .tech-stack-grid {
+    gap: 0.5rem;
+  }
+  .tech-card {
+    min-width: 70px;
+    max-width: 80px;
+    min-height: 80px;
+    padding: 0.7rem 0.2rem 0.3rem 0.2rem;
+  }
+}
+
+/* Portfolio card hover/focus */
+.portfolio-stack {
+  background: var(--card-bg, #fff);
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  transition: box-shadow 0.18s, transform 0.18s, background 0.18s;
+  border: 1.5px solid var(--card-border, #e0e0e0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.portfolio-stack:hover, .portfolio-stack:focus-within {
+  box-shadow: 0 6px 24px rgba(79,140,255,0.18);
+  transform: translateY(-6px) scale(1.03);
+  border-color: #4f8cff;
+  background: #f8faff;
+}
+body.dark-theme .portfolio-stack {
+  --card-bg: #23272f;
+  --card-border: #333a44;
+}
+body.dark-theme .portfolio-stack:hover, body.dark-theme .portfolio-stack:focus-within {
+  background: #1a2233;
+  border-color: #ffd700;
+}
+
+/* Service card hover/focus */
+.service-item {
+  transition: box-shadow 0.18s, transform 0.18s, background 0.18s;
+}
+.service-item:hover, .service-item:focus-within {
+  box-shadow: 0 6px 24px rgba(79,140,255,0.18);
+  transform: translateY(-6px) scale(1.03);
+  background: #f8faff;
+}
+body.dark-theme .service-item:hover, body.dark-theme .service-item:focus-within {
+  background: #1a2233;
+}
+
+/* Contact form focus/hover */
+input:focus, textarea:focus, .form-control:focus {
+  border-color: #4f8cff;
+  background: #fff;
+  color: #222;
+  outline: 2px solid #ffd700;
+  outline-offset: 1px;
+}
+body.dark-theme input:focus, body.dark-theme textarea:focus, body.dark-theme .form-control:focus {
+  border-color: #ffd700;
+  background: #181c22;
+  color: #ffd700;
+  outline: 2px solid #4f8cff;
+  outline-offset: 1px;
+}
+
+/* Responsive section padding */
+.section {
+  padding: 60px 0;
+}
+@media (max-width: 900px) {
+  .section {
+    padding: 40px 0;
+  }
+}
+@media (max-width: 600px) {
+  .section {
+    padding: 24px 0;
+  }
+}
+
+/* Responsive container */
+.container {
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (max-width: 600px) {
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/*--------------------------------------------------------------
+# Custom Scrollbar
+--------------------------------------------------------------*/
+::-webkit-scrollbar {
+  width: 10px;
+  background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color-2);
+}
+
+/* Call-to-action buttons for recruiters */
+.call-to-action .btn-lg {
+  font-size: 1.15rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 12px rgba(79,140,255,0.10);
+  transition: background 0.18s, color 0.18s, border 0.18s, box-shadow 0.18s;
+}
+.call-to-action .btn-lg.btn-primary {
+  background: linear-gradient(90deg, #4f8cff 0%, #1a8fff 100%);
+  color: #fff;
+  border: none;
+}
+.call-to-action .btn-lg.btn-primary:hover, .call-to-action .btn-lg.btn-primary:focus {
+  background: linear-gradient(90deg, #1a8fff 0%, #4f8cff 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(79,140,255,0.18);
+}
+.call-to-action .btn-lg.btn-outline-primary {
+  border: 2px solid #4f8cff;
+  color: #4f8cff;
+  background: #fff;
+}
+.call-to-action .btn-lg.btn-outline-primary:hover, .call-to-action .btn-lg.btn-outline-primary:focus {
+  background: #4f8cff;
+  color: #fff;
+  border-color: #4f8cff;
+}
+body.dark-theme .call-to-action .btn-lg.btn-outline-primary {
+  background: #23272f;
+  color: #ffd700;
+  border-color: #ffd700;
+}
+body.dark-theme .call-to-action .btn-lg.btn-outline-primary:hover, body.dark-theme .call-to-action .btn-lg.btn-outline-primary:focus {
+  background: #ffd700;
+  color: #23272f;
+  border-color: #ffd700;
 }
