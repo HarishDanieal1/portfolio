@@ -102,6 +102,13 @@ body.dark-theme .btn:hover, body.dark-theme .btn:focus, body.dark-theme .btn-out
   border-color: var(--accent-color-2);
 }
 
+:root {
+  /* ...existing code... */
+  --nav-hover-color: var(--accent-color); /* or any color you want for active/hover */
+}
+body.dark-theme {
+  --nav-hover-color: var(--accent-color-2); /* or a suitable dark theme color */
+}
 /*--------------------------------------------------------------
 # Smooth scroll
 --------------------------------------------------------------*/
@@ -618,19 +625,42 @@ section,
 
 .hero .social-links {
   margin-top: 25px;
+  margin-bottom: 25px;
 }
-
+.hero .social-links a i {
+  font-size: 1.3em; /* or try 1.5em for even larger icons */
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .hero .social-links a {
-  font-size: 20px;
+  font-size: 1.5rem;
   display: inline-block;
   color: color-mix(in srgb, var(--default-color), transparent 30%);
   line-height: 1;
-  margin-right: 20px;
+  margin-right: 4px;
   transition: 0.3s;
+  color:#15181c;
+ 
+  border-radius: 50%;
+   width: 40px;
+  height: 40px;
+  margin-right: 12px;
+  transition: background 0.3s, color 0.3s, box-shadow 0.2s;
+  text-align: center;
+  line-height: 1;
+  outline: none;
+  border: none;
 }
 
-.hero .social-links a:hover {
-  color: var(--accent-color);
+.hero .social-links a:hover,
+.hero .social-links a:focus {
+  background: #4c67ed;
+  color: #15181c;
+  box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+  outline: 2px solid #4c67ed;
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
@@ -1536,6 +1566,7 @@ body.dark-theme .resume .resume-item h5 {
 --------------------------------------------------------------*/
 .starter-section {
   /* Add your styles here */
+  position: relative;
 }
 
 /*--------------------------------------------------------------
