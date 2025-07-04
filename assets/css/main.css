@@ -73,6 +73,7 @@ h1, h2, h3, h4, h5, h6 {
 .section-title p, p, li, span, .lead {
   color: var(--default-color);
   transition: color 0.18s;
+  
 }
 body.dark-theme .section-title p, body.dark-theme p, body.dark-theme li, body.dark-theme span, body.dark-theme .lead {
   color: #e0e0e0 !important;
@@ -104,9 +105,11 @@ body.dark-theme .btn:hover, body.dark-theme .btn:focus, body.dark-theme .btn-out
 
 :root {
   /* ...existing code... */
+  --nav-color: #23262f; /* #23262f Default color for navigation links */
   --nav-hover-color: var(--accent-color); /* or any color you want for active/hover */
 }
 body.dark-theme {
+   --nav-color: #ffffff; /* Changed from #ffffff to black for dark theme */
   --nav-hover-color: var(--accent-color-2); /* or a suitable dark theme color */
 }
 /*--------------------------------------------------------------
@@ -222,17 +225,19 @@ h6 {
     left: -100%;
   }
 }
-
+/*----------------------------------------------------------*/
+/* Show header on small screens */
 @media (min-width: 1200px) and (max-width: 1600px) {
   .header~main {
-    margin-left: 160px;
+    /*margin-left: 160px; this left and right margin will be adjusted */
   }
 
   .header~main .hero {
-    margin-left: -160px;
+      /*margin-left: -160px;*/
     width: 100vw;
   }
 }
+/*--------------------------------------------------------------*/
 
 .header.header-show {
   left: 0;
@@ -251,7 +256,7 @@ h6 {
   cursor: pointer;
   position: fixed;
   top: 15px;
-  right: 15px;
+  left: 15px;
   z-index: 9999;
   transition: background-color 0.3s;
 }
@@ -259,6 +264,13 @@ h6 {
 .header .header-toggle:hover {
   color: var(--contrast-color);
   background-color: color-mix(in srgb, var(--accent-color) 90%, white 15%);
+}
+
+/* Show header toggle only on small screens */
+@media (min-width: 1200px) {
+  .header .header-toggle {
+    display: none;
+  }
 }
 
 /*--------------------------------------------------------------
@@ -274,12 +286,14 @@ h6 {
   padding: 0 0 20px 0;
   margin: 0;
   width: 140px;
+  height: auto;
 }
 
 .navmenu a,
 .navmenu a:focus {
   color: var(--nav-color);
   font-family: var(--nav-font);
+  font-weight: 600;
   display: flex;
   align-items: center;
   padding: 10px 18px;
@@ -291,16 +305,20 @@ h6 {
   width: 100%;
   overflow: hidden;
   transition: 0.3s;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .navmenu a i,
 .navmenu a:focus i {
   font-size: 20px;
+  font-weight: bold;
 }
 
 .navmenu a span,
 .navmenu a:focus span {
   padding: 0 5px 0 7px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
 }
 
 @media (min-width: 992px) {
@@ -313,6 +331,7 @@ h6 {
   .navmenu a span,
   .navmenu a:focus span {
     display: none;
+    color: #ffffff;
   }
 }
 
@@ -322,18 +341,61 @@ h6 {
 .navmenu li:hover>a {
   color: var(--contrast-color);
   background: var(--nav-hover-color);
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(79, 140, 255, 0.15);
 }
 
 .navmenu a:hover,
 .navmenu li:hover>a {
   max-width: 100%;
   color: var(--contrast-color);
+  font-weight: 700;
 }
 
 .navmenu a:hover span,
 .navmenu li:hover>a span {
   display: block;
+  font-weight: 700;
 }
+
+/*--------------------------------------------------------------*/
+/* Enhanced navigation contrast for dark theme */
+
+body.dark-theme .navmenu a,
+body.dark-theme .navmenu a:focus {
+  color: var(--nav-color); /* #ffffff;  This is overriding the --nav-color variable */
+  background: color-mix(in srgb, var(--surface-color), transparent 20%);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+body.dark-theme .navmenu a:hover,
+body.dark-theme .navmenu .active,
+body.dark-theme .navmenu .active:focus,
+body.dark-theme .navmenu li:hover>a {
+  color: var(--contrast-color);
+  /*color: #23272f;  This is overriding the --contrast-color variable */
+  background: var(--accent-color-2);
+  text-shadow: none;
+  box-shadow: 0 2px 12px rgba(255, 179, 71, 0.25);
+  border-color: var(--accent-color-2);
+}
+
+
+
+/* Additional styling for better readability */
+.navmenu .active span {
+  font-weight: 700;
+}
+
+
+body.dark-theme .navmenu .active span {
+  font-weight: 700;
+  color: var(--contrast-color);
+  /*color:   #23272f ;  This is overriding the --contrast-color variable */
+}
+/*--------------------------------------------------------------*/
 
 /*--------------------------------------------------------------
 # Global Footer
@@ -574,6 +636,7 @@ section,
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
+/*
 .hero {
   width: 100%;
   min-height: 100vh;
@@ -628,7 +691,7 @@ section,
   margin-bottom: 25px;
 }
 .hero .social-links a i {
-  font-size: 1.3em; /* or try 1.5em for even larger icons */
+  font-size: 1.3em; 
   line-height: 1;
   display: flex;
   align-items: center;
@@ -672,6 +735,7 @@ section,
     font-size: 20px;
   }
 }
+*/
 
 /*--------------------------------------------------------------
 # About Section
@@ -701,6 +765,57 @@ section,
   margin-right: 5px;
   color: var(--accent-color);
   line-height: 0;
+}
+
+/*--------------------------------------------------------------
+# About Section - Paragraph Alignment and Styling
+--------------------------------------------------------------*/
+.about .section-title p {
+  text-align: justify;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--default-color);
+  max-width: 100%;
+  padding: 0 15px;
+}
+
+.about .section-title p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Enhanced styling for better readability */
+.about .section-title {
+  padding-bottom: 40px;
+}
+
+.about .section-title h2 {
+  margin-bottom: 30px;
+}
+
+/* Responsive adjustments for About section paragraphs */
+@media (max-width: 768px) {
+  .about .section-title p {
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about .section-title p {
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0 5px;
+  }
+}
+
+/* Dark theme specific adjustments for About paragraphs */
+body.dark-theme .about .section-title p {
+  color: var(--default-color);
+  text-shadow: none;
 }
 
 /*--------------------------------------------------------------
@@ -1574,19 +1689,19 @@ body.dark-theme .resume .resume-item h5 {
 --------------------------------------------------------------*/
 .theme-toggle {
   position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 9999;
+  top: 15px; /*1.5 rem*/
+  right: 15px; /*1.5 rem*/
+  z-index: 9998; /*9999*/
   background: var(--toggle-bg, #fff);
   color: var(--toggle-icon, #222);
   border: 2px solid var(--toggle-border, #bbb);
   border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  width: 40px; /* 48px */
+  height: 40px; /* 48px */
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: 1.4rem; /* 1.6rem */
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s;
@@ -1790,4 +1905,45 @@ body.dark-theme .call-to-action .btn-lg.btn-outline-primary:hover, body.dark-the
   background: #ffd700;
   color: #23272f;
   border-color: #ffd700;
+}
+
+/* Responsive positioning for navigation and theme toggle buttons */
+@media (max-width: 1199px) {
+  .header .header-toggle {
+    top: 15px;
+    left: 15px;
+    z-index: 9999;
+  }
+  
+  .theme-toggle {
+    top: 15px;
+    right: 15px;
+    z-index: 9998;
+  }
+}
+
+@media (max-width: 768px) {
+  .header .header-toggle {
+    top: 10px;
+    left: 10px;
+  }
+  
+  .theme-toggle {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .header-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
 }
