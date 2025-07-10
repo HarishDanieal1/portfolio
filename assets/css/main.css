@@ -116,7 +116,7 @@ body.dark-theme .btn:hover, body.dark-theme .btn:focus, body.dark-theme .btn-out
 }
 body.dark-theme {
    --nav-color: #ffffff; /* Changed from #ffffff to black for dark theme */
-  --nav-hover-color: var(--accent-color-2); /* or a suitable dark theme color */
+  --nav-hover-color: var(--accent-color-2,); /* or a suitable dark theme color */
 }
 /*--------------------------------------------------------------
 # Smooth scroll
@@ -386,12 +386,18 @@ body.dark-theme .navmenu a:hover,
 body.dark-theme .navmenu .active,
 body.dark-theme .navmenu .active:focus,
 body.dark-theme .navmenu li:hover>a {
-  color: var(--contrast-color);
+  color: #000000;
   /*color: #23272f;  This is overriding the --contrast-color variable */
   background: var(--accent-color-2);
   text-shadow: none;
   box-shadow: 0 2px 12px rgba(255, 179, 71, 0.25);
   border-color: var(--accent-color-2);
+}
+
+/* Fix span text color on hover in dark theme */
+body.dark-theme .navmenu a:hover span,
+body.dark-theme .navmenu li:hover>a span {
+  color: #000000;
 }
 
 
@@ -404,7 +410,7 @@ body.dark-theme .navmenu li:hover>a {
 
 body.dark-theme .navmenu .active span {
   font-weight: 700;
-  color: var(--contrast-color);
+  color: #000000;
   /*color:   #23272f ;  This is overriding the --contrast-color variable */
 }
 /*--------------------------------------------------------------*/
@@ -1910,14 +1916,15 @@ body.dark-theme .theme-toggle {
   justify-content: center;
   margin: 0 0.3rem;
   font-size: 1.5rem;
-  color: var(--social-icon, #222);
+  color: var(--social-icon, #0c0c0c);
   background: transparent;
   border-radius: 50%;
   width: 40px;
   height: 40px;
   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
   outline: none;
-  border: none;
+  border: 1px solid var(--social-border-dark, #010101);;
+
 }
 
 .social-links a:focus, .social-links a:hover {
@@ -1926,6 +1933,12 @@ body.dark-theme .theme-toggle {
   box-shadow: 0 2px 8px rgba(0,123,255,0.15);
   outline: 2px solid #ffd700;
   outline-offset: 2px;
+}
+
+body.dark-theme .social-links a {
+  color: var(--social-icon-dark, #fff);
+  background: transparent;
+  border: 1px solid var(--social-border-dark, #eeeeee);
 }
 body.dark-theme .social-links a:focus, body.dark-theme .social-links a:hover {
   color: #23272f;
