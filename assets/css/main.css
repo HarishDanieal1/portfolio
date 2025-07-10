@@ -62,9 +62,15 @@ body.dark-theme {
 
 /* Section backgrounds and text for both themes */
 .section, .container, .card {
-  background: var(--section-bg);
+  /*background: rgba(255, 255, 255, 0.85); /* Semi-transparent white for better text readability */
   color: var(--section-text);
   transition: background 0.18s, color 0.18s;
+  backdrop-filter: blur(10px); /* Add subtle blur effect */
+}
+/* Dark theme sections keep their solid background */
+body.dark-theme .section, body.dark-theme .container, body.dark-theme .card {
+  background: var(--section-bg);
+  backdrop-filter: none;
 }
 h1, h2, h3, h4, h5, h6 {
   color: var(--heading-color);
@@ -124,8 +130,14 @@ body.dark-theme {
 --------------------------------------------------------------*/
 body {
   color: var(--default-color);
+  /* background: linear-gradient(135deg, #3f51b5 0%, #0d1b2a 100%), var(--bg-light); */
   background: var(--bg-light);
   font-family: var(--default-font);
+}
+
+/* Dark theme body styling - keeps original background */
+body.dark-theme {
+  background: var(--bg-dark);
 }
 
 a {
@@ -405,7 +417,7 @@ body.dark-theme .navmenu .active span {
   background-color: var(--background-color);
   font-size: 14px;
   text-align: center;
-  padding: 30px 0;
+  padding: 10px 0;
   position: relative;
 }
 
@@ -424,7 +436,7 @@ body.dark-theme .navmenu .active span {
   margin: 0 0 30px 0;
 }
 
-.footer .social-links {
+*.footer .social-links {
   margin: 0 0 30px 0;
 }
 
@@ -456,7 +468,7 @@ body.dark-theme .navmenu .active span {
 
 .footer .credits {
   font-size: 13px;
-  padding-top: 5px;
+  padding-top: 0;
 }
 
 /*--------------------------------------------------------------
@@ -582,8 +594,15 @@ section,
 .section {
   color: var(--default-color);
   background-color: var(--background-color);
+ /* background-color: transparent; /* Allow body gradient to show through */
   padding: 60px 0;
   overflow: clip;
+}
+
+/* Dark theme sections get solid background */
+body.dark-theme section,
+body.dark-theme .section {
+  background-color: var(--background-color);
 }
 
 /*--------------------------------------------------------------
@@ -906,6 +925,7 @@ body.dark-theme .about .section-title p {
 }
 
 /* Resume Section Improvements for Dark/Light Theme and Hover Effects */
+/*
 .resume .resume-item {
   background: var(--surface-color);
   color: var(--default-color);
@@ -958,18 +978,18 @@ body.dark-theme .resume .resume-item h5 {
 .resume .resume-item ul li:hover, .resume .resume-item ul li:focus {
   border-left: 2px solid var(--accent-color-2);
 }
-
+*/
 /*--------------------------------------------------------------
-# Portfolio Section
+# Projects Section
 --------------------------------------------------------------*/
-.portfolio .portfolio-filters {
+.projects .projects-filters {
   padding: 0;
   margin: 0 auto 20px auto;
   list-style: none;
   text-align: center;
 }
 
-.portfolio .portfolio-filters li {
+.projects .projects-filters li {
   cursor: pointer;
   display: inline-block;
   padding: 8px 20px 10px 20px;
@@ -983,28 +1003,28 @@ body.dark-theme .resume .resume-item h5 {
   font-family: var(--heading-font);
 }
 
-.portfolio .portfolio-filters li:hover,
-.portfolio .portfolio-filters li.filter-active {
+.projects .projects-filters li:hover,
+.projects .projects-filters li.filter-active {
   color: var(--contrast-color);
   background-color: var(--accent-color);
 }
 
-.portfolio .portfolio-filters li:first-child {
+.projects .projects-filters li:first-child {
   margin-left: 0;
 }
 
-.portfolio .portfolio-filters li:last-child {
+.projects .projects-filters li:last-child {
   margin-right: 0;
 }
 
 @media (max-width: 575px) {
-  .portfolio .portfolio-filters li {
+  .projects .projects-filters li {
     font-size: 14px;
     margin: 0 0 10px 0;
   }
 }
 
-.portfolio .portfolio-item {
+.projects .projects-item {
   position: relative;
   overflow: hidden;
   background: var(--surface-color);
@@ -1015,12 +1035,12 @@ body.dark-theme .resume .resume-item h5 {
   margin-bottom: 24px;
 }
 
-.portfolio .portfolio-item:hover {
+.projects .projects-item:hover {
   box-shadow: 0 8px 32px 0 rgba(60,60,60,0.16);
   transform: translateY(-4px) scale(1.03);
 }
 
-.portfolio .portfolio-item .portfolio-info {
+.projects .projects-item .projects-info {
   opacity: 0;
   position: absolute;
   left: 12px;
@@ -1032,21 +1052,21 @@ body.dark-theme .resume .resume-item h5 {
   padding: 15px;
 }
 
-.portfolio .portfolio-item .portfolio-info h4 {
+.projects .projects-item .projects-info h4 {
   font-size: 18px;
   font-weight: 600;
   padding-right: 50px;
 }
 
-.portfolio .portfolio-item .portfolio-info p {
+.projects .projects-item .projects-info p {
   color: color-mix(in srgb, var(--default-color), transparent 30%);
   font-size: 14px;
   margin-bottom: 0;
   padding-right: 50px;
 }
 
-.portfolio .portfolio-item .portfolio-info .preview-link,
-.portfolio .portfolio-item .portfolio-info .details-link {
+.projects .projects-item .projects-info .preview-link,
+.projects .projects-item .projects-info .details-link {
   position: absolute;
   right: 50px;
   font-size: 24px;
@@ -1066,20 +1086,94 @@ body.dark-theme .resume .resume-item h5 {
   font-size: 1.1rem;
 }
 
-.portfolio .portfolio-item .portfolio-info .preview-link:hover,
-.portfolio .portfolio-item .portfolio-info .details-link:hover {
+.projects .projects-item .projects-info .preview-link:hover,
+.projects .projects-item .projects-info .details-link:hover {
   background: #333;
   color: #fff;
 }
 
-.portfolio .portfolio-item .portfolio-info .details-link {
+.projects .projects-item .projects-info .details-link {
   right: 14px;
   font-size: 28px;
 }
 
-.portfolio .portfolio-item:hover .portfolio-info {
+.projects .projects-item:hover .projects-info {
   opacity: 1;
   bottom: 0;
+}
+
+/* Projects Stack Layout */
+.projects-stack {
+  background: var(--surface-color);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(60,60,60,0.08);
+  transition: box-shadow 0.3s, transform 0.3s;
+  padding: 24px 18px;
+  margin-bottom: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-stack:hover {
+  box-shadow: 0 8px 32px 0 rgba(60,60,60,0.16);
+  transform: translateY(-4px) scale(1.03);
+}
+
+.projects-stack img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.projects-stack-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-stack-body h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--heading-color);
+}
+
+.projects-stack-tags {
+  background: color-mix(in srgb, var(--accent-color), transparent 85%);
+  color: var(--accent-color);
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.projects-stack-body p {
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  font-size: 14px;
+  margin-bottom: 15px;
+  flex: 1;
+}
+
+.projects-stack .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Dark theme adjustments for projects */
+body.dark-theme .projects-stack {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+}
+
+body.dark-theme .projects-stack-tags {
+  background: color-mix(in srgb, var(--accent-color), transparent 70%);
+  color: var(--accent-color);
 }
 
 /*--------------------------------------------------------------
@@ -1139,75 +1233,156 @@ body.dark-theme .resume .resume-item h5 {
   box-shadow: 0px 5px 35px 0px rgba(0, 0, 0, 0.1);
 }
 
+/*--------------------------------------------------------------
+# Service Item Hover Colors - White Theme
+--------------------------------------------------------------*/
+/* Cyan Service Item - White Theme */
 .services .service-item.item-cyan i {
   color: #0dcaf0;
 }
 
 .services .service-item.item-cyan:hover .icon i {
-  color: #fff;
+  color: #000000;
+
 }
 
 .services .service-item.item-cyan:hover .icon path {
   fill: #0dcaf0;
 }
 
+/* Orange Service Item - White Theme */
 .services .service-item.item-orange i {
   color: #fd7e14;
 }
 
 .services .service-item.item-orange:hover .icon i {
-  color: #fff;
+  color: #000000;
+
 }
 
 .services .service-item.item-orange:hover .icon path {
   fill: #fd7e14;
 }
 
+/* Teal Service Item - White Theme */
 .services .service-item.item-teal i {
   color: #20c997;
 }
 
 .services .service-item.item-teal:hover .icon i {
-  color: #fff;
+  color: #000000;
+
 }
 
 .services .service-item.item-teal:hover .icon path {
   fill: #20c997;
 }
 
+/* Red Service Item - White Theme */
 .services .service-item.item-red i {
   color: #df1529;
 }
 
 .services .service-item.item-red:hover .icon i {
   color: #fff;
+  background: #df1529;
+  border-radius: 50%;
 }
 
 .services .service-item.item-red:hover .icon path {
   fill: #df1529;
 }
 
+/* Indigo Service Item - White Theme */
 .services .service-item.item-indigo i {
   color: #6610f2;
 }
 
 .services .service-item.item-indigo:hover .icon i {
   color: #fff;
+  background: #6610f2;
+  border-radius: 50%;
 }
 
 .services .service-item.item-indigo:hover .icon path {
   fill: #6610f2;
 }
 
+/* Pink Service Item - White Theme */
 .services .service-item.item-pink i {
   color: #f3268c;
 }
 
 .services .service-item.item-pink:hover .icon i {
   color: #fff;
+  background: #f3268c;
+  border-radius: 50%;
 }
 
 .services .service-item.item-pink:hover .icon path {
+  fill: #f3268c;
+}
+
+/*--------------------------------------------------------------
+# Service Item Hover Colors - Dark Theme
+--------------------------------------------------------------*/
+/* Cyan Service Item - Dark Theme */
+body.dark-theme .services .service-item.item-cyan:hover .icon i {
+  color: #ffffff;
+}
+
+body.dark-theme .services .service-item.item-cyan:hover .icon path {
+  fill: #0dcaf0;
+}
+
+/* Orange Service Item - Dark Theme */
+body.dark-theme .services .service-item.item-orange:hover .icon i {
+  color: #ffffff;
+}
+
+body.dark-theme .services .service-item.item-orange:hover .icon path {
+  fill: #fd7e14;
+}
+
+/* Teal Service Item - Dark Theme */
+body.dark-theme .services .service-item.item-teal:hover .icon i {
+  color: #ffffff;
+}
+
+body.dark-theme .services .service-item.item-teal:hover .icon path {
+  fill: #20c997;
+}
+
+/* Red Service Item - Dark Theme */
+body.dark-theme .services .service-item.item-red:hover .icon i {
+  color: #fff;
+  background: #df1529;
+  border-radius: 50%;
+}
+
+body.dark-theme .services .service-item.item-red:hover .icon path {
+  fill: #df1529;
+}
+
+/* Indigo Service Item - Dark Theme */
+body.dark-theme .services .service-item.item-indigo:hover .icon i {
+  color: #fff;
+  background: #6610f2;
+  border-radius: 50%;
+}
+
+body.dark-theme .services .service-item.item-indigo:hover .icon path {
+  fill: #6610f2;
+}
+
+/* Pink Service Item - Dark Theme */
+body.dark-theme .services .service-item.item-pink:hover .icon i {
+  color: #000;
+  background: #f3268c;
+  border-radius: 50%;
+}
+
+body.dark-theme .services .service-item.item-pink:hover .icon path {
   fill: #f3268c;
 }
 
@@ -1295,6 +1470,11 @@ body.dark-theme .resume .resume-item h5 {
 /*--------------------------------------------------------------
 # Contact Section
 --------------------------------------------------------------*/
+/* Reduce bottom padding for contact section to minimize gap with footer */
+#contact {
+  padding-bottom: 15px;
+}
+
 .contact .info-item+.info-item {
   margin-top: 40px;
 }
@@ -1947,3 +2127,4 @@ body.dark-theme .call-to-action .btn-lg.btn-outline-primary:hover, body.dark-the
     font-size: 1.2rem;
   }
 }
+
