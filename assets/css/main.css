@@ -125,6 +125,14 @@ body.dark-theme {
   scroll-behavior: smooth;
 }
 
+html {
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 /*--------------------------------------------------------------
 # General Styling & Shared Classes
 --------------------------------------------------------------*/
@@ -133,6 +141,7 @@ body {
   /* background: linear-gradient(135deg, #3f51b5 0%, #0d1b2a 100%), var(--bg-light); */
   background: var(--bg-light);
   font-family: var(--default-font);
+  overflow-x: hidden;
 }
 
 /* Dark theme body styling - keeps original background */
@@ -240,13 +249,9 @@ h6 {
 /*----------------------------------------------------------*/
 /* Show header on small screens */
 @media (min-width: 1200px) and (max-width: 1600px) {
-  .header~main {
-    /*margin-left: 160px; this left and right margin will be adjusted */
-  }
-
   .header~main .hero {
       /*margin-left: -160px;*/
-    width: 100vw;
+    width: 100%;
   }
 }
 /*--------------------------------------------------------------*/
@@ -603,6 +608,7 @@ section,
  /* background-color: transparent; /* Allow body gradient to show through */
   padding: 60px 0;
   overflow: clip;
+  max-width: 100%;
 }
 
 /* Dark theme sections get solid background */
