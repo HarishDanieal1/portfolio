@@ -319,6 +319,7 @@ h6 {
   border-radius: 50px;
   background: color-mix(in srgb, var(--default-color), transparent 92%);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  border: 1px solid #000000;
   height: 56px;
   width: 100%;
   overflow: hidden;
@@ -364,7 +365,7 @@ h6 {
   font-weight: 700;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   box-shadow: 0 2px 8px rgba(79, 140, 255, 0.15);
-  
+  border: 2px solid #000000;
 }
 
 .navmenu a:hover,
@@ -1128,8 +1129,9 @@ body.dark-theme .resume .resume-item h5 {
 .projects-stack {
   background: var(--surface-color);
   border-radius: 18px;
-  box-shadow: 0 4px 24px 0 rgba(60,60,60,0.08);
-  transition: box-shadow 0.3s, transform 0.3s;
+  box-shadow: 0px 5px 90px 0px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid transparent;
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s, background 0.3s;
   padding: 24px 18px;
   margin-bottom: 24px;
   height: 100%;
@@ -1138,8 +1140,10 @@ body.dark-theme .resume .resume-item h5 {
 }
 
 .projects-stack:hover {
-  box-shadow: 0 8px 32px 0 rgba(60,60,60,0.16);
-  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0px 5px 35px 0px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--accent-color);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), transparent 94%), var(--surface-color));
 }
 
 .projects-stack img {
@@ -1190,7 +1194,13 @@ body.dark-theme .resume .resume-item h5 {
 /* Dark theme adjustments for projects */
 body.dark-theme .projects-stack {
   background: var(--surface-color);
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  border: 1.5px solid var(--border-dark);
+}
+
+body.dark-theme .projects-stack:hover {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 100%);
+  box-shadow: 0px 5px 35px 0px rgba(79, 140, 255, 0.25);
+  border-color: #4f8cff;
 }
 
 body.dark-theme .projects-stack-tags {
@@ -1553,6 +1563,16 @@ body.dark-theme .services .service-item.item-pink:hover .icon path {
   margin-right: 15px;
 }
 
+
+body:not(.dark-theme) .contact .info-item i {
+  border: 1px solid #000000;
+}
+
+body.dark-theme .contact .info-item i {
+  border: 1px solid #ffb347;
+  
+}
+
 .contact .info-item h3 {
   padding: 0;
   font-size: 18px;
@@ -1585,6 +1605,7 @@ body.dark-theme .services .service-item.item-pink:hover .icon path {
   color: var(--default-color);
   background-color: color-mix(in srgb, var(--background-color), transparent 50%);
   border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+
 }
 
 .contact .php-email-form input[type=text]:focus,
@@ -1604,9 +1625,21 @@ body.dark-theme .contact .php-email-form textarea:focus {
   transition: border-color 0.3s, box-shadow 0.3s;
   box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
 }
+
+/* Placeholder styles for light theme */
+.contact .php-email-form input[type=text]::placeholder,
 .contact .php-email-form input[type=email]::placeholder,
 .contact .php-email-form textarea::placeholder {
-  color: color-mix(in srgb, var(--default-color), transparent 70%);
+  color: #000000;
+  opacity: 1;
+}
+
+/* Placeholder styles for dark theme */
+body.dark-theme .contact .php-email-form input[type=text]::placeholder,
+body.dark-theme .contact .php-email-form input[type=email]::placeholder,
+body.dark-theme .contact .php-email-form textarea::placeholder {
+  color: #adb5bd;
+  opacity: 1;
 }
 
 .contact .php-email-form button[type=submit] {
@@ -1618,9 +1651,20 @@ body.dark-theme .contact .php-email-form textarea:focus {
   border-radius: 50px;
 }
 
+body:not(.dark-theme) .contact .php-email-form button[type=submit] {
+  border: 2px solid #000000;
+}
+
+body.dark-theme .contact .php-email-form button[type=submit] {
+  border: 2px solid #ffb347;
+  color: #ffffff;
+}
+
 .contact .php-email-form button[type=submit]:hover {
   background: color-mix(in srgb, var(--accent-color), transparent 25%);
 }
+
+
 
 /*--------------------------------------------------------------
 # Portfolio Details Section
