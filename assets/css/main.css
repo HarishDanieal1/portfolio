@@ -1140,10 +1140,10 @@ body.dark-theme .resume .resume-item h5 {
 }
 
 .projects-stack:hover {
-  box-shadow: 0px 5px 35px 0px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 5px 35px 0px rgba(0, 0, 0, 0.12);
   transform: translateY(-6px) scale(1.02);
   border-color: var(--accent-color);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), transparent 94%), var(--surface-color));
+  background: linear-gradient(135deg, rgba(79, 140, 255, 0.06) 0%, var(--surface-color) 100%);
 }
 
 .projects-stack img {
@@ -1263,9 +1263,10 @@ body.dark-theme .projects-stack-tags {
 }
 
 .services .service-item:hover {
-  box-shadow: 0px 5px 35px 0px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 5px 35px 0px rgba(0, 0, 0, 0.12);
   transform: translateY(-6px) scale(1.02);
   transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border 0.3s;
+  background: linear-gradient(135deg, rgba(79, 140, 255, 0.06) 0%, var(--surface-color) 100%);
 }
 
 /*--------------------------------------------------------------
@@ -1283,6 +1284,7 @@ body.dark-theme .projects-stack-tags {
 
 .services .service-item.item-cyan:hover {
   border-color: #0dcaf0;
+  background: linear-gradient(135deg, rgba(13, 202, 240, 0.08) 0%, var(--surface-color) 100%);
 }
 
 .services .service-item.item-cyan:hover .icon path {
@@ -1301,6 +1303,7 @@ body.dark-theme .projects-stack-tags {
 
 .services .service-item.item-orange:hover {
   border-color: #fd7e14;
+  background: linear-gradient(135deg, rgba(253, 126, 20, 0.08) 0%, var(--surface-color) 100%);
 }
 
 .services .service-item.item-orange:hover .icon path {
@@ -1319,6 +1322,7 @@ body.dark-theme .projects-stack-tags {
 
 .services .service-item.item-teal:hover {
   border-color: #20c997;
+  background: linear-gradient(135deg, rgba(32, 201, 151, 0.08) 0%, var(--surface-color) 100%);
 }
 
 .services .service-item.item-teal:hover .icon path {

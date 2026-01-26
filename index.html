@@ -27,6 +27,7 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/modal.css" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -401,18 +402,17 @@
 
         <div class="row gy-5 projects-stacks" data-aos="fade-up" data-aos-delay="200">
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
-            <div class="projects-stack">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="1" style="cursor: pointer;">
               <img src="assets/img/projects/multi-object-tracking.jpg" class="img-fluid" alt="Advanced Multi-Object Tracking System">
               <div class="projects-stack-body">
                 <h4>Advanced Multi-Object Tracking System</h4>
                 <div class="projects-stack-tags">YOLOv8, DeepSORT, Python</div>
                 <p>Built a real-time object tracking system using YOLOv8 and DeepSORT, fine-tuned on COCO datasets. Delivered high-accuracy analytics for video streams.</p>
-                <a href="projects-details.html" class="btn btn-primary mt-2">Details</a>
               </div>
             </div>
           </div>
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
-            <div class="projects-stack">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="2" style="cursor: pointer;">
               <img src="assets/img/projects/accessibility-testing.jpg" class="img-fluid" alt="Accessibility Testing Tool">
               <div class="projects-stack-body">
                 <h4>Accessibility Testing Tool</h4>
@@ -422,7 +422,7 @@
             </div>
           </div>
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
-            <div class="projects-stack">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="3" style="cursor: pointer;">
               <img src="assets/img/projects/emotion-music-player.jpg" class="img-fluid" alt="Emotion-Based Music Player">
               <div class="projects-stack-body">
                 <h4>Emotion-Based Music Player</h4>
@@ -432,7 +432,7 @@
             </div>
           </div>
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
-            <div class="projects-stack">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="4" style="cursor: pointer;">
               <img src="assets/img/projects/cafe-cuisine.jpg" class="img-fluid" alt="Café Cuisine Web App">
               <div class="projects-stack-body">
                 <h4>Café Cuisine Web App</h4>
@@ -442,7 +442,7 @@
             </div>
           </div>
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
-            <div class="projects-stack">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="5" style="cursor: pointer;">
               <img src="assets/img/projects/axxess-hackathon.jpg" class="img-fluid" alt="Axxess Hackathon – Innovation in Healthcare">
               <div class="projects-stack-body">
                 <h4>Axxess Hackathon – Innovation in Healthcare</h4>
@@ -575,6 +575,60 @@
 
   </main>
 
+  <!-- Project Details Modal -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content project-modal-content">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-4">
+            <!-- Left Side: Project Details -->
+            <div class="col-lg-7">
+              <img id="projectImage" src="" alt="Project" class="img-fluid rounded mb-4" style="max-height: 300px; object-fit: cover; width: 100%;">
+              <h2 id="projectTitle" class="mb-3"></h2>
+              <p id="projectDescription" class="mb-3"></p>
+              
+              <div class="project-meta mb-4">
+                <p class="mb-2"><strong>Technologies:</strong> <span id="projectTech"></span></p>
+                <p class="mb-2"><strong>Role:</strong> <span id="projectRole"></span></p>
+                <p class="mb-0"><strong>Date:</strong> <span id="projectDate"></span></p>
+              </div>
+
+              <h5 class="mb-3">Key Achievements:</h5>
+              <ul id="projectAchievements" class="project-achievements">
+              </ul>
+            </div>
+
+            <!-- Right Side: Project Information -->
+            <div class="col-lg-5">
+              <div class="project-info-card p-4 rounded">
+                <h5 class="mb-4">Project Information</h5>
+                <div class="project-info-item mb-3">
+                  <strong>Category:</strong>
+                  <p id="projectCategory" class="mb-0"></p>
+                </div>
+                <div class="project-info-item mb-3">
+                  <strong>Client:</strong>
+                  <p id="projectClient" class="mb-0"></p>
+                </div>
+                <div class="project-info-item mb-3">
+                  <strong>Project date:</strong>
+                  <p id="projectDateInfo" class="mb-0"></p>
+                </div>
+                <div class="project-info-item">
+                  <strong>Project URL:</strong>
+                  <p id="projectURL" class="mb-0"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer id="footer" class="footer position-relative light-background">
     <!--<div class="container">-->
       <!--<h3 class="sitename">Harish A</h3>
@@ -641,6 +695,136 @@ window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('dark-theme');
     themeBtn.innerHTML = '<i class="bi bi-moon"></i>';
   }
+});
+
+// Project Modal Data
+const projectsData = {
+  1: {
+    title: "Advanced Multi-Object Tracking System",
+    image: "assets/img/projects/multi-object-tracking.jpg",
+    description: "Fine-tuned pretrained YOLO models with COCO datasets to build a segmentation-based real-time object tracking system. Evaluated accuracy and frame performance using benchmark test clips. Integrated DeepSORT for robust tracking and analytics.",
+    technologies: "YOLOv8, DeepSORT, Python",
+    role: "Lead Developer",
+    date: "Sep 2024 – Nov 2024",
+    achievements: [
+      "Achieved high accuracy in real-time object detection and tracking.",
+      "Optimized model for performance on benchmark datasets.",
+      "Demonstrated practical AI deployment for video analytics."
+    ],
+    category: "AI / Computer Vision",
+    client: "Academic / Research",
+    dateInfo: "Sep 2024 – Nov 2024",
+    url: "(Available on request)"
+  },
+  2: {
+    title: "Accessibility Testing Tool",
+    image: "assets/img/projects/accessibility-testing.jpg",
+    description: "Developed an automated platform for accessibility testing of web apps. Enabled teams to track and resolve issues efficiently with comprehensive WCAG compliance checks.",
+    technologies: "JavaScript, Node.js, GitHub, Accessibility APIs",
+    role: "Full Stack Developer",
+    date: "Mar 2024 – Aug 2024",
+    achievements: [
+      "Automated accessibility testing reducing manual QA time by 60%.",
+      "Implemented WCAG 2.1 compliance checks.",
+      "Created intuitive dashboard for issue tracking and remediation."
+    ],
+    category: "Web / Testing / QA",
+    client: "Internal / Product",
+    dateInfo: "Mar 2024 – Aug 2024",
+    url: "(GitHub Repository - Available on request)"
+  },
+  3: {
+    title: "Emotion-Based Music Player",
+    image: "assets/img/projects/emotion-music-player.jpg",
+    description: "Created a mood-based music recommendation system using facial expression recognition and a Flask backend. Real-time emotion detection powers personalized playlist generation.",
+    technologies: "Python, OpenCV, Flask, SQLite, TensorFlow",
+    role: "Lead Developer",
+    date: "Jan 2024 – Mar 2024",
+    achievements: [
+      "Implemented real-time facial emotion recognition with 87% accuracy.",
+      "Built intelligent recommendation engine for mood-based playlists.",
+      "Deployed as web app with responsive UI and smooth user experience."
+    ],
+    category: "AI / ML / Web",
+    client: "Academic Project",
+    dateInfo: "Jan 2024 – Mar 2024",
+    url: "(Available on request)"
+  },
+  4: {
+    title: "Café Cuisine Web App",
+    image: "assets/img/projects/cafe-cuisine.jpg",
+    description: "Built a restaurant booking and menu management system with real-time admin dashboard and user features. Includes order management, table reservations, and customer feedback system.",
+    technologies: "HTML, CSS, PHP, SQL, JavaScript",
+    role: "Full Stack Developer",
+    date: "Jun 2023 – Sep 2023",
+    achievements: [
+      "Developed full-featured restaurant management system.",
+      "Real-time table availability and booking confirmation.",
+      "Admin dashboard with order and inventory management."
+    ],
+    category: "Web Development / Business",
+    client: "Restaurant Client",
+    dateInfo: "Jun 2023 – Sep 2023",
+    url: "(Available on request)"
+  },
+  5: {
+    title: "Axxess Hackathon – Innovation in Healthcare",
+    image: "assets/img/projects/axxess-hackathon.jpg",
+    description: "Collaborated on AI-driven health innovation and QA automation in a 2-day hackathon, delivering rapid prototypes and solutions for healthcare challenges.",
+    technologies: "AI/ML, Python, QA Automation, Healthcare APIs",
+    role: "Team Lead / Developer",
+    date: "Oct 2023 (2-day event)",
+    achievements: [
+      "Developed AI-powered health monitoring solution in limited time.",
+      "Implemented automated testing framework for healthcare applications.",
+      "Presented solution to industry experts and secured recognition."
+    ],
+    category: "AI / Healthcare / Hackathon",
+    client: "Axxess / Healthcare Industry",
+    dateInfo: "Oct 2023",
+    url: "https://www.axxess.com"
+  }
+};
+
+// Project Modal Handler
+document.addEventListener('DOMContentLoaded', function() {
+  const projectModal = document.getElementById('projectModal');
+  
+  projectModal.addEventListener('show.bs.modal', function(event) {
+    const button = event.relatedTarget;
+    const projectId = button.getAttribute('data-project');
+    const project = projectsData[projectId];
+
+    if (project) {
+      // Update modal content
+      document.getElementById('projectImage').src = project.image;
+      document.getElementById('projectTitle').textContent = project.title;
+      document.getElementById('projectDescription').textContent = project.description;
+      document.getElementById('projectTech').textContent = project.technologies;
+      document.getElementById('projectRole').textContent = project.role;
+      document.getElementById('projectDate').textContent = project.date;
+      document.getElementById('projectCategory').textContent = project.category;
+      document.getElementById('projectClient').textContent = project.client;
+      document.getElementById('projectDateInfo').textContent = project.dateInfo;
+      
+      // Handle URL
+      const urlElement = document.getElementById('projectURL');
+      if (project.url.includes('http')) {
+        urlElement.innerHTML = `<a href="${project.url}" target="_blank">${project.url}</a>`;
+      } else {
+        urlElement.textContent = project.url;
+      }
+
+      // Add achievements
+      const achievementsList = document.getElementById('projectAchievements');
+      achievementsList.innerHTML = '';
+      project.achievements.forEach(achievement => {
+        const li = document.createElement('li');
+        li.textContent = achievement;
+        achievementsList.appendChild(li);
+      });
+    }
+  });
 });
 </script>
 

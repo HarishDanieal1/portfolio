@@ -1,0 +1,230 @@
+/*--------------------------------------------------------------
+# Project Modal Styles
+--------------------------------------------------------------*/
+
+.project-modal-content {
+  border: none;
+  border-radius: 15px;
+  background: var(--surface-color);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.project-modal-content .modal-header {
+  padding: 20px 30px;
+}
+
+.project-modal-content .btn-close {
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--accent-color), transparent 80%);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.project-modal-content .btn-close:hover {
+  background: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.project-modal-content .modal-body {
+  color: var(--default-color);
+}
+
+/* Project Image */
+.project-modal-content img {
+  border-radius: 12px;
+  border: 2px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  transition: transform 0.3s ease;
+}
+
+.project-modal-content img:hover {
+  transform: scale(1.02);
+}
+
+/* Project Title */
+.project-modal-content h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--heading-color);
+  line-height: 1.3;
+}
+
+.project-modal-content h5 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Project Description */
+.project-modal-content p {
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  font-size: 15px;
+}
+
+/* Project Meta */
+.project-meta {
+  background: color-mix(in srgb, var(--accent-color), transparent 95%);
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent-color);
+}
+
+.project-meta p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.project-meta p:last-child {
+  margin-bottom: 0;
+}
+
+.project-meta strong {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+/* Key Achievements */
+.project-achievements {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-achievements li {
+  padding: 10px 0 10px 30px;
+  position: relative;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.project-achievements li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Project Info Card */
+.project-info-card {
+  background: color-mix(in srgb, var(--accent-color), transparent 95%);
+  border: 2px solid color-mix(in srgb, var(--accent-color), transparent 85%);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.project-info-card:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 25px rgba(79, 140, 255, 0.1);
+}
+
+.project-info-card h5 {
+  color: var(--heading-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 12px;
+}
+
+.project-info-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  padding-bottom: 12px;
+}
+
+.project-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.project-info-item strong {
+  color: var(--heading-color);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.project-info-item p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.project-info-item a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.project-info-item a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  text-decoration: underline;
+}
+
+/* Dark Theme */
+body.dark-theme .project-modal-content {
+  background: var(--surface-color);
+  border: 1px solid var(--border-dark);
+}
+
+body.dark-theme .project-meta {
+  background: rgba(79, 140, 255, 0.08);
+  border-left-color: #4f8cff;
+}
+
+body.dark-theme .project-info-card {
+  background: rgba(79, 140, 255, 0.06);
+  border-color: rgba(79, 140, 255, 0.15);
+}
+
+body.dark-theme .project-info-card:hover {
+  border-color: #4f8cff;
+  box-shadow: 0 8px 25px rgba(79, 140, 255, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-modal-content .modal-body {
+    padding: 20px !important;
+  }
+
+  .project-modal-content h2 {
+    font-size: 22px;
+  }
+
+  .project-info-card {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .modal-dialog-centered {
+    padding: 10px;
+  }
+
+  .project-modal-content {
+    border-radius: 10px;
+  }
+
+  .project-modal-content .modal-body {
+    padding: 15px !important;
+  }
+
+  .project-modal-content h2 {
+    font-size: 20px;
+  }
+
+  .project-modal-content h5 {
+    font-size: 14px;
+  }
+
+  .project-achievements li {
+    padding-left: 25px;
+    font-size: 13px;
+  }
+}
