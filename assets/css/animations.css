@@ -331,3 +331,157 @@ html {
 .ease-out-quart {
   transition-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
+
+/* ===============================================
+   Particle Network Animation Background
+   =============================================== */
+
+#canvas-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none; /* Allow clicks to pass through to content below */
+}
+
+#animusCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure all content appears above the canvas */
+.header, 
+.main, 
+.footer,
+header, 
+main, 
+footer {
+  position: relative;
+  z-index: 10;
+}
+
+/* Remove backgrounds to show animation throughout */
+body:not(.dark-theme) section .container {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 10px 15%;
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+  box-shadow: none;
+}
+
+body.dark-theme section .container {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 15px 15%;
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+  box-shadow: none;
+}
+
+/* Hero section - full height with centered content */
+body:not(.dark-theme) .hero .container {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 60px 15%;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body.dark-theme .hero .container {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 60px 15%;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Ensure sections themselves remain transparent */
+section, .section {
+  background: transparent !important;
+}
+
+/* Override any light-background or similar classes */
+.light-background, .dark-background {
+  background: transparent !important;
+}
+
+/* Smooth theme transitions for canvas animation */
+body {
+  transition: background-color 0.3s ease;
+}
+
+/* Responsive padding for smaller screens */
+@media (max-width: 1400px) {
+  body:not(.dark-theme) section .container,
+  body.dark-theme section .container {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+  
+  body:not(.dark-theme) .hero .container,
+  body.dark-theme .hero .container {
+    padding: 60px 10%;
+  }
+}
+
+@media (max-width: 992px) {
+  body:not(.dark-theme) section .container,
+  body.dark-theme section .container {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  
+  body:not(.dark-theme) .hero .container,
+  body.dark-theme .hero .container {
+    padding: 40px 5%;
+  }
+  
+  .hero h1 {
+    font-size: 42px !important;
+  }
+  
+  .hero p {
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body:not(.dark-theme) section .container,
+  body.dark-theme section .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  
+  body:not(.dark-theme) .hero .container,
+  body.dark-theme .hero .container {
+    padding: 30px 20px;
+  }
+  
+  .hero h1 {
+    font-size: 32px !important;
+  }
+  
+  .hero p {
+    font-size: 18px !important;
+  }
+}

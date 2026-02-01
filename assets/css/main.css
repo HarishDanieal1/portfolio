@@ -46,6 +46,84 @@
   --section-bg: #f7f9fb;
   --section-text: #23262f;
 }
+
+/* Animated Cursor Styles */
+.cursor-ring {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 3px solid rgba(79, 140, 255, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+  z-index: 9998;
+  box-shadow: 0 0 20px rgba(79, 140, 255, 0.6), inset 0 0 15px rgba(79, 140, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.cursor-ring.active {
+  display: block;
+}
+
+.cursor-ring.dragging {
+  border-color: rgba(79, 140, 255, 1);
+  box-shadow: 0 0 30px rgba(79, 140, 255, 0.9), inset 0 0 20px rgba(79, 140, 255, 0.5);
+}
+
+body.dark-theme .cursor-ring {
+  border-color: rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+body.dark-theme .cursor-ring.dragging {
+  border-color: rgba(255, 215, 0, 1);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.9), inset 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.animated-cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: rgba(79, 140, 255, 0.9);
+  border-radius: 50%;
+  pointer-events: none;
+  display: none;
+  z-index: 9999;
+  box-shadow: 0 0 8px rgba(79, 140, 255, 0.8);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s, box-shadow 0.3s;
+  cursor: grab;
+}
+
+.animated-cursor.active {
+  display: block;
+}
+
+.animated-cursor.dragging {
+  width: 14px;
+  height: 14px;
+  background: rgba(79, 140, 255, 1);
+  box-shadow: 0 0 15px rgba(79, 140, 255, 1);
+  cursor: grabbing;
+}
+
+body.dark-theme .animated-cursor {
+  background: rgba(255, 215, 0, 0.9);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+}
+
+body.dark-theme .animated-cursor.dragging {
+  background: rgba(255, 215, 0, 1);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 1);
+}
+
+body {
+  cursor: none;
+  overflow-x: hidden;
+  position: relative;
+}
 body.dark-theme {
   --background-color: #181c22;
   --surface-color: #23272f;
@@ -62,16 +140,10 @@ body.dark-theme {
 
 /* Section backgrounds and text for both themes */
 .section, .container, .card {
-  /*background: rgba(255, 255, 255, 0.85); /* Semi-transparent white for better text readability */
   color: var(--section-text);
-  transition: background 0.18s, color 0.18s;
-  backdrop-filter: blur(10px); /* Add subtle blur effect */
+  transition: background 0.3s, color 0.3s;
 }
-/* Dark theme sections keep their solid background */
-body.dark-theme .section, body.dark-theme .container, body.dark-theme .card {
-  background: var(--section-bg);
-  backdrop-filter: none;
-}
+/* Let animations.css handle section backgrounds for particle visibility */
 h1, h2, h3, h4, h5, h6 {
   color: var(--heading-color);
   transition: color 0.18s;
@@ -127,6 +199,8 @@ body.dark-theme {
 
 html {
   overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
 * {
@@ -138,15 +212,15 @@ html {
 --------------------------------------------------------------*/
 body {
   color: var(--default-color);
-  /* background: linear-gradient(135deg, #3f51b5 0%, #0d1b2a 100%), var(--bg-light); */
-  background: var(--bg-light);
+  /* Canvas handles the background, so body should be transparent */
+  background: transparent;
   font-family: var(--default-font);
   overflow-x: hidden;
 }
 
-/* Dark theme body styling - keeps original background */
+/* Dark theme body styling */
 body.dark-theme {
-  background: var(--bg-dark);
+  background: transparent;
 }
 
 a {
@@ -229,13 +303,15 @@ h6 {
   color: var(--default-color);
   position: fixed;
   top: 0;
-  left: 0;
+  left: 20px;
   bottom: 0;
   padding: 0 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   transition: all ease-in-out 0.3s;
-  overflow-y: auto;
   z-index: 997;
-  min-width: 200px;
+  width: auto;
 }
 
 @media (max-width: 1199px) {
@@ -244,14 +320,7 @@ h6 {
     border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
     width: 300px;
     left: -100%;
-  }
-}
-/*----------------------------------------------------------*/
-/* Show header on small screens */
-@media (min-width: 1200px) and (max-width: 1600px) {
-  .header~main .hero {
-      /*margin-left: -160px;*/
-    width: 100%;
+    overflow-y: auto;
   }
 }
 /*--------------------------------------------------------------*/
@@ -303,7 +372,6 @@ h6 {
   padding: 0 0 20px 0;
   margin: 0;
   width: 140px;
-  height: auto;
 }
 
 .navmenu a,
@@ -436,11 +504,19 @@ body.dark-theme .navmenu .active span {
 --------------------------------------------------------------*/
 .footer {
   color: var(--default-color);
-  background-color: var(--background-color);
+  background-color: transparent !important;
   font-size: 14px;
   text-align: center;
-  padding: 10px 0;
+  padding: 30px 0;
   position: relative;
+  margin-top: 40px;
+}
+
+.footer .container {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 20px;
 }
 
 .footer h3 {
@@ -615,17 +691,32 @@ body.dark-theme .navmenu .active span {
 section,
 .section {
   color: var(--default-color);
-  background-color: var(--background-color);
- /* background-color: transparent; /* Allow body gradient to show through */
+  background-color: transparent !important; /* Force transparent to show animation */
+  background: transparent !important; /* Force transparent */
   padding: 60px 0;
-  overflow: clip;
+  margin: 0;
+  overflow: visible;
   max-width: 100%;
+  width: 100%;
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
 }
 
-/* Dark theme sections get solid background */
+/* Override Bootstrap container to be full-width */
+section .container,
+.section .container {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Dark theme sections also transparent to show animation */
 body.dark-theme section,
 body.dark-theme .section {
-  background-color: var(--background-color);
+  background-color: transparent;
 }
 
 /*--------------------------------------------------------------
@@ -633,7 +724,9 @@ body.dark-theme .section {
 --------------------------------------------------------------*/
 .section-title {
   text-align: center;
-  padding-bottom: 60px;
+  padding-bottom: 40px;
+  padding-top: 0;
+  margin-top: 0;
   position: relative;
 }
 
@@ -678,17 +771,28 @@ body.dark-theme .section {
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
-/*
+
 .hero {
   width: 100%;
   min-height: 100vh;
   position: relative;
-  padding: 80px 0;
+  padding: 0;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.hero .container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+/*
 .hero img {
   position: absolute;
   inset: 0;
@@ -716,6 +820,44 @@ body.dark-theme .section {
   margin: 0;
   font-size: 64px;
   font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 26px;
+  margin: 20px 0 30px 0;
+}
+
+.hero .social-links {
+  margin-top: 30px;
+}
+
+.hero .social-links a {
+  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 10px;
+}
+
+.hero .row {
+  width: 100%;
+  margin: 0;
+}
+
+.hero .col-lg-12 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 }
 
 .hero p {
@@ -782,6 +924,20 @@ body.dark-theme .section {
 /*--------------------------------------------------------------
 # About Section
 --------------------------------------------------------------*/
+.about .container {
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .about .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
 .about .content h2 {
   font-weight: 700;
   font-size: 24px;
@@ -902,6 +1058,20 @@ body.dark-theme .about .section-title p {
 /*--------------------------------------------------------------
 # Skills Section
 --------------------------------------------------------------*/
+.skills .container {
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .skills .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
 .skills .progress {
   height: 60px;
   display: block;
@@ -1005,6 +1175,20 @@ body.dark-theme .resume .resume-item h5 {
 /*--------------------------------------------------------------
 # Projects Section
 --------------------------------------------------------------*/
+.projects .container {
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .projects .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
 .projects .projects-filters {
   padding: 0;
   margin: 0 auto 20px auto;
@@ -1211,6 +1395,20 @@ body.dark-theme .projects-stack-tags {
 /*--------------------------------------------------------------
 # Services Section
 --------------------------------------------------------------*/
+.services .container {
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .services .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
 .services .service-item {
   background-color: var(--surface-color);
   box-shadow: 0px 5px 90px 0px rgba(0, 0, 0, 0.1);
@@ -1544,6 +1742,20 @@ body.dark-theme .services .service-item.item-pink:hover .icon path {
 /*--------------------------------------------------------------
 # Contact Section
 --------------------------------------------------------------*/
+.contact .container {
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .contact .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
 /* Reduce bottom padding for contact section to minimize gap with footer */
 #contact {
   padding-bottom: 15px;
@@ -1887,7 +2099,7 @@ body.dark-theme .contact .php-email-form button[type=submit] {
 
 .service-details .services-list a.active {
   color: var(--contrast-color);
-  background-color: var(--accent-color);
+  background: var(--accent-color);
 }
 
 .service-details .services-list a.active i {
@@ -1895,7 +2107,7 @@ body.dark-theme .contact .php-email-form button[type=submit] {
 }
 
 .service-details .services-list a:hover {
-  background-color: color-mix(in srgb, var(--accent-color), transparent 95%);
+  background: color-mix(in srgb, var(--accent-color), transparent 95%);
   color: var(--accent-color);
 }
 
@@ -1928,13 +2140,13 @@ body.dark-theme .contact .php-email-form button[type=submit] {
 }
 
 .service-details .help-box {
-  background-color: var(--accent-color);
+  background: var(--accent-color);
   color: var(--contrast-color);
   margin-top: 30px;
   padding: 30px 15px;
 }
 
-.service-details .help-box .help-icon {
+.service-details .help-icon {
   font-size: 48px;
 }
 
@@ -2055,6 +2267,21 @@ body.dark-theme .social-links a {
 body.dark-theme .social-links a:focus, body.dark-theme .social-links a:hover {
   color: #23272f;
   background: #ffd700;
+}
+
+/* Tech Stack Section Padding */
+#tech-stack .container {
+  padding-left: 60px !important;
+  padding-right: 60px !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  #tech-stack .container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
 }
 
 /* Tech Stack Responsive Grid */
@@ -2267,4 +2494,28 @@ body.dark-theme .call-to-action .btn-lg.btn-outline-primary:hover, body.dark-the
     font-size: 1.2rem;
   }
 }
+
+/* Canvas Background Positioning */
+#canvas-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+#animusCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body.index-page {
+  position: relative;
+  z-index: 1;
+}
+
+/* ...existing code... */
 

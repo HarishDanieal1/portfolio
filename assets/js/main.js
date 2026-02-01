@@ -10,6 +10,134 @@
   "use strict";
 
   /**
+   * Initialize Animated Cursor using Anime.js
+   */
+  const initAnimatedCursor = () => {
+    if (typeof anime === 'undefined') {
+      console.warn('Anime.js is not loaded');
+      return;
+    }
+
+    const $center = document.querySelector('.animated-cursor');
+    const $ring = document.querySelector('.cursor-ring');
+    if (!$center || !$ring) return;
+
+    let cursorActive = false;
+    let mouseX = 0;
+    let mouseY = 0;
+    let isDragging = false;
+
+    // Ring position for smooth following
+    let ringX = 0;
+    let ringY = 0;
+    const ringMinVelocity = 0.02;
+    const ringMaxVelocity = 0.12;
+    const ringPreferredDistance = 140;
+
+    // Animation loop
+    const animationLoop = () => {
+      if (cursorActive) {
+        // Smoothly interpolate ring position with distance-based speed
+        const dx = mouseX - ringX;
+        const dy = mouseY - ringY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const distanceRatio = Math.min(1, distance / ringPreferredDistance);
+        const ringVelocity = ringMinVelocity + (ringMaxVelocity - ringMinVelocity) * distanceRatio;
+
+        ringX += dx * ringVelocity;
+        ringY += dy * ringVelocity;
+
+        anime.set($ring, {
+          left: ringX + 'px',
+          top: ringY + 'px'
+        });
+
+      }
+      requestAnimationFrame(animationLoop);
+    };
+
+    // Start animation loop
+    requestAnimationFrame(animationLoop);
+
+    const onMouseMove = (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (!cursorActive) {
+        $center.classList.add('active');
+        $ring.classList.add('active');
+        cursorActive = true;
+        ringX = mouseX;
+        ringY = mouseY;
+      }
+
+      // Center point follows mouse instantly
+      anime.set($center, {
+        left: mouseX + 'px',
+        top: mouseY + 'px'
+      });
+    };
+
+    const onMouseDown = (e) => {
+      // Check if click is near center point (within 40px radius)
+      const dist = Math.sqrt(
+        Math.pow(e.clientX - mouseX, 2) + 
+        Math.pow(e.clientY - mouseY, 2)
+      );
+      
+      if (dist < 40) {
+        isDragging = true;
+        $center.classList.add('dragging');
+        $ring.classList.add('dragging');
+        ringX = mouseX;
+        ringY = mouseY;
+      }
+    };
+
+    const onMouseUp = () => {
+      isDragging = false;
+      $center.classList.remove('dragging');
+      $ring.classList.remove('dragging');
+    };
+
+    const onMouseLeave = () => {
+      $center.classList.remove('active');
+      $ring.classList.remove('active');
+      cursorActive = false;
+      isDragging = false;
+      $center.classList.remove('dragging');
+      $ring.classList.remove('dragging');
+    };
+
+    const onMouseEnter = () => {
+      if (cursorActive) {
+        $center.classList.add('active');
+        $ring.classList.add('active');
+      }
+    };
+
+    // Add event listeners
+    document.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mousedown', onMouseDown, { passive: true });
+    document.addEventListener('mouseup', onMouseUp, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeave);
+    document.addEventListener('mouseenter', onMouseEnter);
+
+    // Hide cursor on touch devices
+    document.addEventListener('touchstart', () => {
+      $center.classList.remove('active');
+      $ring.classList.remove('active');
+    });
+  };
+
+  // Initialize cursor after page loads
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAnimatedCursor);
+  } else {
+    initAnimatedCursor();
+  }
+
+  /**
    * Header toggle
    */
   const headerToggleBtn = document.querySelector('.header-toggle');
@@ -19,7 +147,10 @@
     headerToggleBtn.classList.toggle('bi-list');
     headerToggleBtn.classList.toggle('bi-x');
   }
-  headerToggleBtn.addEventListener('click', headerToggle);
+  
+  if (headerToggleBtn) {
+    headerToggleBtn.addEventListener('click', headerToggle);
+  }
 
   /**
    * Hide mobile nav on same-page/hash links
@@ -214,7 +345,7 @@
       if (!navmenulink.hash) return;
       let section = document.querySelector(navmenulink.hash);
       if (!section) return;
-      let position = window.scrollY + 200;
+      let position = window.scrollY + 100;
       if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
         document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
         navmenulink.classList.add('active');

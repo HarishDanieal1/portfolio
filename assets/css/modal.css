@@ -7,27 +7,58 @@
   border-radius: 15px;
   background: var(--surface-color);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
 }
 
 .project-modal-content .modal-header {
   padding: 20px 30px;
+  display: flex;
+  justify-content: flex-end;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 95%);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--surface-color);
+  flex-shrink: 0;
 }
 
-.project-modal-content .btn-close {
-  width: 32px;
-  height: 32px;
-  background: color-mix(in srgb, var(--accent-color), transparent 80%);
+.project-modal-content .btn-close-custom {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: color-mix(in srgb, var(--accent-color), transparent 85%);
+  border: none;
   border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.3s ease;
+  color: var(--accent-color);
 }
 
-.project-modal-content .btn-close:hover {
+.project-modal-content .btn-close-custom:hover {
   background: var(--accent-color);
-  transform: scale(1.1);
+  color: white;
+  transform: scale(1.1) rotate(90deg);
+}
+
+.project-modal-content .btn-close-custom:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.project-modal-content .btn-close-custom svg {
+  width: 20px;
+  height: 20px;
 }
 
 .project-modal-content .modal-body {
   color: var(--default-color);
+  overflow-y: auto;
+  flex: 1;
 }
 
 /* Project Image */
@@ -188,7 +219,30 @@ body.dark-theme .project-info-card:hover {
 }
 
 /* Responsive */
+@media (max-width: 992px) {
+  .project-modal-content {
+    max-height: 85vh;
+  }
+
+  .project-modal-content .modal-body {
+    padding: 20px !important;
+  }
+
+  .project-modal-content h2 {
+    font-size: 24px;
+  }
+}
+
 @media (max-width: 768px) {
+  .project-modal-content {
+    max-height: 90vh;
+    border-radius: 12px;
+  }
+
+  .project-modal-content .modal-header {
+    padding: 15px 20px;
+  }
+
   .project-modal-content .modal-body {
     padding: 20px !important;
   }
@@ -200,6 +254,10 @@ body.dark-theme .project-info-card:hover {
   .project-info-card {
     margin-top: 20px;
   }
+
+  .row.g-4 {
+    gap: 1.5rem !important;
+  }
 }
 
 @media (max-width: 576px) {
@@ -209,6 +267,11 @@ body.dark-theme .project-info-card:hover {
 
   .project-modal-content {
     border-radius: 10px;
+    max-height: 95vh;
+  }
+
+  .project-modal-content .modal-header {
+    padding: 12px 15px;
   }
 
   .project-modal-content .modal-body {
@@ -217,6 +280,7 @@ body.dark-theme .project-info-card:hover {
 
   .project-modal-content h2 {
     font-size: 20px;
+    margin-bottom: 15px;
   }
 
   .project-modal-content h5 {
@@ -225,6 +289,34 @@ body.dark-theme .project-info-card:hover {
 
   .project-achievements li {
     padding-left: 25px;
+    font-size: 13px;
+  }
+
+  .project-meta {
+    padding: 12px;
+    margin-bottom: 15px;
+  }
+
+  .project-meta p {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .project-info-card {
+    padding: 15px !important;
+  }
+
+  .project-info-item {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .project-info-item strong {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  .project-info-item p {
     font-size: 13px;
   }
 }
