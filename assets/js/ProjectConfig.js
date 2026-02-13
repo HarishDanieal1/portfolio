@@ -23,11 +23,11 @@ const PROJECTS_DATA = {
     technologies: "JavaScript, Node.js, GitHub, Accessibility APIs",
     role: "Full Stack Developer",
     achievements: [
-      "Automated accessibility testing reducing manual QA time by 60%.",
+      "Automated accessibility testing reducing manual review time by 60%.",
       "Implemented WCAG 2.1 compliance checks.",
       "Created intuitive dashboard for issue tracking and remediation."
     ],
-    category: "Web / Testing / QA",
+    category: "Web / Accessibility",
     client: "Academic Project",
     dateInfo: "Sep 2024 – Nov 2024",
     url: "https://accessitest.vercel.app/"
