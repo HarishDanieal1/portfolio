@@ -36,7 +36,7 @@
 
 </head>
 
-<body class="index-page">
+<body class="index-page dark-theme">
   <!-- Animated Network Background (Fixed Background) -->
   <div id="canvas-wrapper">
     <canvas id="animusCanvas"></canvas>
@@ -47,9 +47,11 @@
   <div class="animated-cursor"></div>
 
   <!-- Theme Toggle Button -->
+  <!--
   <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" tabindex="0" title="Toggle dark/light mode">
     <i class="bi bi-moon"></i>
   </button>
+  -->
 
   <main class="main">
     <!-- Hero Section -->
@@ -410,7 +412,7 @@
         <div class="row gy-5 projects-stacks" data-aos="fade-up" data-aos-delay="200">
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
             <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="1" style="cursor: pointer;">
-              <img src="assets/img/projects/multi-object-tracking.jpg" class="img-fluid" alt="Advanced Multi-Object Tracking System">
+              <img src="assets/img/projects/multiple_object_tracking.png" class="img-fluid" alt="Advanced Multi-Object Tracking System">
               <div class="projects-stack-body">
                 <h4>Advanced Multi-Object Tracking System</h4>
                 <div class="projects-stack-tags">YOLOv8, DeepSORT, Python</div>
@@ -420,9 +422,9 @@
           </div>
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
             <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="2" style="cursor: pointer;">
-              <img src="assets/img/projects/accessibility-testing.jpg" class="img-fluid" alt="Accessibility Testing Tool">
+              <img src="assets/img/projects/accessitest.png" class="img-fluid" alt="Accessibility Testing">
               <div class="projects-stack-body">
-                <h4>Accessibility Testing Tool</h4>
+                <h4>Accessibility Testing</h4>
                 <div class="projects-stack-tags">JavaScript, Node.js, GitHub</div>
                 <p>Developed an automated platform for accessibility testing of web apps. Enabled teams to track and resolve issues efficiently.</p>
               </div>
@@ -430,7 +432,7 @@
           </div>
           <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
             <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="3" style="cursor: pointer;">
-              <img src="assets/img/projects/emotion-music-player.jpg" class="img-fluid" alt="Emotion-Based Music Player">
+              <img src="assets/img/projects/emotion_recongnition.png" class="img-fluid" alt="Emotion-Based Music Player">
               <div class="projects-stack-body">
                 <h4>Emotion-Based Music Player</h4>
                 <div class="projects-stack-tags">Python, OpenCV, Flask, SQLite</div>
@@ -448,6 +450,29 @@
               </div>
             </div>
           </div>
+
+          <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="6" style="cursor: pointer;">
+              <img src="assets/img/projects/ATM_Management.png" class="img-fluid" alt="ATM MANAGEMENT SYSTEM"> 
+              <div class="projects-stack-body">
+                <h4>ATM MANAGEMENT SYSTEM</h4>
+                <div class="projects-stack-tags">Hack, PHP, TSQL, CSS</div>
+                <p>A secure CDM system enabling authenticated cash withdrawals, deposits, balance checks, and mini statements with real-time transaction validation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-xl-4 d-flex align-items-stretch">
+            <div class="projects-stack" data-bs-toggle="modal" data-bs-target="#projectModal" data-project="7" style="cursor: pointer;">
+              <img src="assets/img/projects/inprogress.png" class="img-fluid" alt="Contractor Compliance & Access Monitor"> 
+              <div class="projects-stack-body">
+                <h4>Contractor Compliance & Access Monitor</h4>
+                <div class="projects-stack-tags">React, C#, .NET Core, T–SQL, jQuery, Azure SQL DB, Rest API</div>
+                <p>In development: A contractor compliance and access monitoring system.</p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -549,7 +574,13 @@
                 </div>
 
                 <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <div style="position:relative;">
+                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                    <div class="contact-dev-message" style="position:absolute;top:10px;left:10px;right:10px;z-index:2;background:rgba(255,255,0,0.15);border:2px solid #ffd700;color:#ffd700;padding:16px 12px;font-weight:bold;border-radius:8px;pointer-events:none;box-shadow:0 2px 12px rgba(255,215,0,0.12);">
+                      Please connect with me using my email address.<br>
+                      <span style="font-size:0.95em;font-weight:normal;">The contact form is currently in development. Thank you for your understanding.</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="col-md-12 text-center">
@@ -603,7 +634,6 @@
               <div class="project-meta mb-4">
                 <p class="mb-2"><strong>Technologies:</strong> <span id="projectTech"></span></p>
                 <p class="mb-2"><strong>Role:</strong> <span id="projectRole"></span></p>
-                <p class="mb-0"><strong>Date:</strong> <span id="projectDate"></span></p>
               </div>
 
               <!-- Project Information Card -->
@@ -671,7 +701,7 @@
   
   <!-- Feature Scripts -->
   <script src="assets/js/particle-animation.js"></script>
-  <script src="assets/js/theme-toggle.js"></script>
+  <!-- <script src="assets/js/theme-toggle.js"></script> -->
   <script src="assets/js/project-modal.js"></script>
   
   <!-- Main JS File (last) -->

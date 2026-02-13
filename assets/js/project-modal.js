@@ -26,7 +26,6 @@ class ProjectModal {
     document.getElementById('projectDescription').textContent = project.description;
     document.getElementById('projectTech').textContent = project.technologies;
     document.getElementById('projectRole').textContent = project.role;
-    document.getElementById('projectDate').textContent = project.date;
     document.getElementById('projectCategory').textContent = project.category;
     document.getElementById('projectClient').textContent = project.client;
     document.getElementById('projectDateInfo').textContent = project.dateInfo;
