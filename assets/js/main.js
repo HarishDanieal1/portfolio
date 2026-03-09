@@ -59,9 +59,18 @@
     // Start animation loop
     requestAnimationFrame(animationLoop);
 
+    const emitButterflyPointer =
+      typeof BUTTERFLY_CONFIG === 'undefined' || !BUTTERFLY_CONFIG.roamOnly;
+
     const onMouseMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+
+      if (emitButterflyPointer) {
+        window.dispatchEvent(new CustomEvent('app:pointermove', {
+          detail: { x: mouseX, y: mouseY }
+        }));
+      }
 
       if (!cursorActive) {
         $center.classList.add('active');
@@ -107,6 +116,9 @@
       isDragging = false;
       $center.classList.remove('dragging');
       $ring.classList.remove('dragging');
+      if (emitButterflyPointer) {
+        window.dispatchEvent(new CustomEvent('app:pointerleave'));
+      }
     };
 
     const onMouseEnter = () => {
@@ -127,7 +139,10 @@
     document.addEventListener('touchstart', () => {
       $center.classList.remove('active');
       $ring.classList.remove('active');
-    });
+      if (emitButterflyPointer) {
+        window.dispatchEvent(new CustomEvent('app:pointerleave'));
+      }
+    }, { passive: true });
   };
 
   // Initialize cursor after page loads
@@ -196,13 +211,15 @@
       window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
     }
   }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  if (scrollTop) {
+    scrollTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
     });
-  });
+  }
 
   window.addEventListener('load', toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
