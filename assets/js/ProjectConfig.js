@@ -23,7 +23,7 @@ const PROJECTS_DATA = {
     technologies: "JavaScript, Node.js, GitHub, Accessibility APIs",
     role: "Full Stack Developer",
     achievements: [
-      "Automated accessibility testing reducing manual review time by 60%.",
+      "Automated accessibility testing reducing manual Qa QA time by 60%.",
       "Implemented WCAG 2.1 compliance checks.",
       "Created intuitive dashboard for issue tracking and remediation."
     ],
