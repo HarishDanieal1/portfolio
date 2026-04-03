@@ -49,7 +49,8 @@
   console.info('[Butterfly speed]', window.__butterflySpeed);
 
   const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+  const isAndroid = /Android/.test(navigator.userAgent);
+  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: !isAndroid });
   
   if (!ctx) {
     console.error('[Butterfly] Canvas context not available');
@@ -143,8 +144,11 @@
       glow: time * 1.1
     };
 
-    for (let i = 0; i < WING_LAYERS; i++) {
-      const iNorm = i / WING_LAYERS;
+    // Reduce layers on Android for better performance
+    const layerCount = isAndroid ? Math.ceil(WING_LAYERS * 0.6) : WING_LAYERS;
+
+    for (let i = 0; i < layerCount; i++) {
+      const iNorm = i / layerCount;
       const blueHue = 190 + Math.sin(timeFactors.blue + i * 0.1) * 20;
       const redHue = 2 + Math.sin(timeFactors.red + i * 0.12) * 8;
       const purpleHue = 275 + Math.sin(timeFactors.purple + i * 0.14) * 12;
@@ -153,21 +157,24 @@
 
       ctx.beginPath();
 
-      // Blue + Red + remaining accent colors
+      // Simplified gradients on Android
       const wingGrad = ctx.createLinearGradient(0, 0, side * 130, 130);
       wingGrad.addColorStop(0.00, `hsla(${blueHue}, 100%, 55%, ${(0.34 - i * 0.010) * cfg.opacity})`);
-      wingGrad.addColorStop(0.25, `hsla(${purpleHue}, 96%, 60%, ${(0.30 - i * 0.009) * cfg.opacity})`);
       wingGrad.addColorStop(0.50, `hsla(${redHue}, 96%, 56%, ${(0.26 - i * 0.008) * cfg.opacity})`);
-      wingGrad.addColorStop(0.75, `hsla(${amberHue}, 95%, 58%, ${(0.22 - i * 0.007) * cfg.opacity})`);
       wingGrad.addColorStop(1.00, `hsla(${tealHue}, 100%, 55%, ${(0.20 - i * 0.006) * cfg.opacity})`);
       ctx.strokeStyle = wingGrad;
 
       ctx.lineWidth = 1.4;
-      ctx.shadowBlur = 14;
-
-      const glowMix = 0.5 + 0.5 * Math.sin(timeFactors.glow + i * 0.2);
-      const glowHue = (blueHue * (1 - glowMix) + redHue * glowMix + purpleHue * 0.5 + tealHue * 0.3 + amberHue * 0.2) / 1.7;
-      ctx.shadowColor = `hsla(${glowHue}, 100%, 60%, 0.78)`;
+      
+      // Reduce shadow on Android
+      if (!isAndroid) {
+        ctx.shadowBlur = 14;
+        const glowMix = 0.5 + 0.5 * Math.sin(timeFactors.glow + i * 0.2);
+        const glowHue = (blueHue * (1 - glowMix) + redHue * glowMix + purpleHue * 0.5 + tealHue * 0.3 + amberHue * 0.2) / 1.7;
+        ctx.shadowColor = `hsla(${glowHue}, 100%, 60%, 0.78)`;
+      } else {
+        ctx.shadowBlur = 0;
+      }
 
       ctx.moveTo(0, 0);
 

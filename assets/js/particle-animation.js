@@ -76,7 +76,11 @@ class ParticleAnimation {
     this.canvas = document.getElementById('animusCanvas');
     if (!this.canvas) return;
     
-    this.ctx = this.canvas.getContext('2d');
+    this.isAndroid = /Android/.test(navigator.userAgent);
+    this.ctx = this.canvas.getContext('2d', { 
+      alpha: true, 
+      desynchronized: !this.isAndroid 
+    });
     this.particles = [];
     this.mouse = { x: null, y: null, radius: PARTICLE_CONFIG.mouseRadius };
     this.animationId = null;
@@ -137,7 +141,9 @@ class ParticleAnimation {
 
   createParticles() {
     this.particles = [];
-    const density = (this.canvas.width * this.canvas.height) / PARTICLE_CONFIG.densityRatio;
+    const baseDensity = (this.canvas.width * this.canvas.height) / PARTICLE_CONFIG.densityRatio;
+    // Reduce particle count on Android for better performance
+    const density = this.isAndroid ? baseDensity * 0.5 : baseDensity;
 
     for (let i = 0; i < density; i++) {
       this.particles.push(new Particle(this.canvas.width, this.canvas.height));
@@ -177,6 +183,9 @@ class ParticleAnimation {
 
   connect() {
     const colors = this.getThemeColors();
+
+    // Skip connections on Android for performance
+    if (this.isAndroid) return;
 
     for (let i = 0; i < this.particles.length; i++) {
       for (let j = i + 1; j < this.particles.length; j++) {
