@@ -184,24 +184,31 @@ class ParticleAnimation {
   connect() {
     const colors = this.getThemeColors();
 
-    // Skip connections on Android for performance
-    if (this.isAndroid) return;
+    // Optimize connection rendering: use spatial sampling on Android
+    const step = this.isAndroid ? 2 : 1; // Check every 2nd particle on Android
+    const maxConnections = this.isAndroid ? 300 : 800; // Limit total connections
+    let connectionCount = 0;
 
-    for (let i = 0; i < this.particles.length; i++) {
-      for (let j = i + 1; j < this.particles.length; j++) {
+    for (let i = 0; i < this.particles.length; i += step) {
+      if (connectionCount >= maxConnections) break;
+      
+      for (let j = i + 1; j < this.particles.length; j += step) {
         const dx = this.particles[i].x - this.particles[j].x;
         const dy = this.particles[i].y - this.particles[j].y;
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < PARTICLE_CONFIG.connectionDistance) {
           const opacity = 1 - (distance / PARTICLE_CONFIG.connectionDistance);
+          // Extract RGBA values from the connection color string and multiply opacity
+          const opacityValue = this.isAndroid ? opacity * 0.6 : opacity * 0.7;
           const connectionColor = colors.connection;
-          this.ctx.strokeStyle = connectionColor.replace(/[\d.]+\)/, `${opacity * 0.35})`);
-          this.ctx.lineWidth = 0.8;
+          this.ctx.strokeStyle = connectionColor.replace(/[\d.]+\)/, `${opacityValue})`);
+          this.ctx.lineWidth = this.isAndroid ? 1.0 : 1.2;
           this.ctx.beginPath();
           this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
           this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
           this.ctx.stroke();
+          connectionCount++;
         }
       }
     }
