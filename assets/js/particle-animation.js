@@ -134,19 +134,57 @@ class ParticleAnimation {
   }
 
   resize() {
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
-    this.createParticles();
+    const newWidth = window.innerWidth;
+    const newHeight = window.innerHeight;
+    const oldWidth = this.canvas.width || newWidth;
+    const oldHeight = this.canvas.height || newHeight;
+
+    if (newWidth === oldWidth && newHeight === oldHeight) {
+      return;
+    }
+
+    const widthRatio = newWidth / Math.max(oldWidth, 1);
+    const heightRatio = newHeight / Math.max(oldHeight, 1);
+
+    this.canvas.width = newWidth;
+    this.canvas.height = newHeight;
+
+    if (this.particles.length === 0) {
+      this.createParticles();
+      return;
+    }
+
+    // Preserve particle positions instead of resetting animation
+    this.particles.forEach((p) => {
+      p.x = Math.min(Math.max(p.x * widthRatio, 0), newWidth);
+      p.y = Math.min(Math.max(p.y * heightRatio, 0), newHeight);
+    });
+
+    this.adjustParticleCount();
   }
 
   createParticles() {
     this.particles = [];
     const baseDensity = (this.canvas.width * this.canvas.height) / PARTICLE_CONFIG.densityRatio;
     // Reduce particle count on Android for better performance
-    const density = this.isAndroid ? baseDensity * 0.5 : baseDensity;
+    const density = this.isAndroid ? Math.floor(baseDensity * 0.5) : Math.floor(baseDensity);
 
     for (let i = 0; i < density; i++) {
       this.particles.push(new Particle(this.canvas.width, this.canvas.height));
+    }
+  }
+
+  adjustParticleCount() {
+    const baseDensity = (this.canvas.width * this.canvas.height) / PARTICLE_CONFIG.densityRatio;
+    const targetCount = this.isAndroid ? Math.floor(baseDensity * 0.5) : Math.floor(baseDensity);
+
+    if (this.particles.length < targetCount) {
+      const missing = targetCount - this.particles.length;
+      for (let i = 0; i < missing; i++) {
+        this.particles.push(new Particle(this.canvas.width, this.canvas.height));
+      }
+    } else if (this.particles.length > targetCount) {
+      this.particles.length = targetCount;
     }
   }
 
