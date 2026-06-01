@@ -81,17 +81,19 @@ const PROJECTS_DATA = {
     url:"https://github.com/HarishDanieal1/ATM-MANAGEMENT"
   },
   7: {
-    title: "Contractor Compliance & Access Monitor",
-    image:"assets/img/projects/inprogress.png",
-    description: "<IDEA> In development: A contractor compliance and access monitoring system.",
-    technologies: "React, C#, .NET Core, T–SQL, jQuery, Azure SQL DB, Rest API",
+    title: "The Intelligent Bistro",
+    image:"assets/img/projects/bistro.png",
+    description: "A Inteligent Resurant System with Budget management and food catalog",
+    technologies: "React Native, TypeScript, Javascript, Gemini,  Tailwind CSS, Node.js, Supabase DB, Prisma ORM, Web APIs (REST)",
     role: "Full Stack Developer",
     achievements: [
-      "Inprogress"
+      "The Intelligent Bistro is an AI-assisted full-stack digital ordering platform engineered using React, Node.js, and Tailwind CSS.",
+      "The system features a responsive frontend with dynamic UI views, real-time order tracking, and high-performance asynchronous data exchanges via secure API communication endpoints. ",
+      "Developed utilizing advanced AI-assisted workflows with Copilot and Gemini, the project demonstrates continuous pipeline optimization, modern component rendering, and an agile approach to rapid software prototyping."
     ],
-    category: "web / Monitoring",
+    category: "Mobile/Web Resturant",
     client: "OWN",
-    dateInfo: "InProgress",
-    url:"InProgress"
+    dateInfo: "May 2026",
+    url:"https://bistro-app-kk6l.vercel.app/"
   }
 };
