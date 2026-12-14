@@ -212,7 +212,7 @@ async def main():
         await ctx.close()
 
         # ---- overflow on small and large screens
-        for w, h in ((390, 844), (768, 1024), (1366, 900), (1920, 1080)):
+        for w, h in ((360, 740), (390, 844), (768, 1024), (1024, 768), (1366, 900), (1920, 1080), (2560, 1440)):
             ctx = await b.new_context(viewport={"width": w, "height": h})
             pg = await ctx.new_page()
             await pg.route("**/fonts.g*/**", lambda r: r.abort())
@@ -222,6 +222,31 @@ async def main():
             check(f"no horizontal scroll at {w}px", sw <= w, str(sw))
             if w == 390:
                 await pg.screenshot(path="/tmp/shots/final-mobile-light.png")
+            await ctx.close()
+
+        # ---- layout uses the screen: content fills the width, hero fits the first screen on laptops
+        for w, h in ((1280, 720), (1366, 768), (1440, 900), (1920, 1080), (2560, 1440)):
+            ctx = await b.new_context(viewport={"width": w, "height": h})
+            pg = await ctx.new_page()
+            await pg.route("**/fonts.g*/**", lambda r: r.abort())
+            await pg.goto(URL, wait_until="load")
+            await pg.wait_for_timeout(900)
+            box = await pg.evaluate("(()=>{const r=document.querySelector('.hero .wrap').getBoundingClientRect();const cs=getComputedStyle(document.querySelector('.hero .wrap'));return [r.left,r.right,parseFloat(cs.paddingLeft),parseFloat(cs.paddingRight)]})()")
+            used = (box[1] - box[0] - box[2] - box[3]) / w
+            check(f"layout {w}px: content uses at least 80% of the width (or the cap)", used >= 0.80 or w >= 2400, f"{used:.2f}")
+            bottoms = await pg.evaluate("[...document.querySelectorAll('.hero .btn, .hero .socials a, .role-tab')].map(e=>e.getBoundingClientRect().bottom)")
+            check(f"layout {w}px: hero actions visible without scrolling", max(bottoms) <= h, f"{max(bottoms):.0f} > {h}")
+            two = await pg.evaluate("getComputedStyle(document.querySelector('.hero-layout')).gridTemplateColumns.split(' ').length")
+            check(f"layout {w}px: hero is two columns", two == 2)
+            await ctx.close()
+        for w, h in ((1024, 768), (768, 1024), (390, 844)):
+            ctx = await b.new_context(viewport={"width": w, "height": h})
+            pg = await ctx.new_page()
+            await pg.route("**/fonts.g*/**", lambda r: r.abort())
+            await pg.goto(URL, wait_until="load")
+            await pg.wait_for_timeout(600)
+            one = await pg.evaluate("getComputedStyle(document.querySelector('.hero-layout')).gridTemplateColumns.split(' ').length")
+            check(f"layout {w}px: hero is a single column", one == 1)
             await ctx.close()
 
         # ---- no JavaScript: content still readable

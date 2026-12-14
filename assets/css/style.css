@@ -40,8 +40,8 @@
   --focus: #5B2FD6; --err: #B42318; --glow: rgba(91,47,214,0.55);
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --text: "Newsreader", Georgia, serif;
-  --pad: clamp(1.25rem, 5vw, 4rem);
-  --max: 74rem;
+  --pad: clamp(1.25rem, 4vw, 5rem);
+  --max: 96rem;
 }
 [data-theme="dark"] {
   color-scheme: dark;
@@ -58,7 +58,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* The whole page scales with the screen: 16px on phones, about 17px on laptops, 19px on 1080p, up to 22px on very large monitors */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; font-size: clamp(16px, 0.35vw + 12.6px, 22px); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--text); font-size: 1.1875rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
@@ -68,7 +69,7 @@ a { color: var(--link); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3, h4 { font-family: var(--display); line-height: 1.05; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
-p { margin: 0 0 1.1em; max-width: 38em; }
+p { margin: 0 0 1.1em; max-width: 40em; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -140,6 +141,16 @@ p { margin: 0 0 1.1em; max-width: 38em; }
   margin: clamp(1.25rem, 3vw, 2rem) 0 0; max-width: 34em; line-height: 1.25; letter-spacing: -0.01em;
 }
 .hero-main { max-width: 40rem; margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 70rem) {
+  .hero { display: flex; align-items: center; min-height: calc(100svh - 4.5rem); padding-block: clamp(2.5rem, 6vh, 5rem); }
+  .hero-layout { width: 100%; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 7rem); align-items: center; }
+  .hero h1 { font-size: clamp(3.2rem, 9.5vw, 11rem); }
+  .hero .role { max-width: 26em; }
+  .hero-side { padding-left: clamp(1.5rem, 3vw, 3.5rem); border-left: 2px solid var(--band-line); }
+  .hero-main { margin-top: 0; max-width: 34rem; }
+  .socials { margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+}
 
 .role-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
 .role-tab {
@@ -210,6 +221,14 @@ p { margin: 0 0 1.1em; max-width: 38em; }
 .facts dt { font-family: var(--display); font-weight: 600; color: var(--ink-soft); font-size: 1rem; }
 .facts dd { margin: 0; }
 @media (max-width: 52rem) { .about-grid { grid-template-columns: 1fr; } .portrait { max-width: 15rem; margin-bottom: 1.25rem; } }
+@media (min-width: 70rem) {
+  .about-grid { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
+  .about-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); column-gap: clamp(2rem, 5vw, 6rem); align-content: start; }
+  .about-body .section-head { grid-column: 1 / -1; }
+  .about-body > p { grid-column: 1; }
+  .about-body .facts { grid-column: 2; grid-row: 2 / span 3; margin: 0; border-top: 0; padding-top: 0; padding-left: clamp(1.5rem, 3vw, 3rem); border-left: 1px solid var(--rule); grid-template-columns: 1fr; gap: 0.2rem; align-content: start; }
+  .about-body .facts dd { margin-bottom: 1.1rem; }
+}
 
 /* Skills, grouped by role */
 .skill-rows { margin: 0; }
@@ -219,7 +238,7 @@ p { margin: 0 0 1.1em; max-width: 38em; }
 }
 .skill-row:last-child { border-bottom: 1px solid var(--rule); }
 .skill-row dt { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.01em; }
-.skill-row dd { margin: 0; font-size: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.skill-row dd { margin: 0; font-size: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; align-content: center; }
 .skill-row::after, .project::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
   background: linear-gradient(90deg, var(--violet), var(--ocean)); box-shadow: 0 0 10px var(--ocean);
